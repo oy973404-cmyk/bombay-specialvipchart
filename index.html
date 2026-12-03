@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OrderBlock FX Flow Pro — Auto Entry Trigger, SMC &amp; Risk Terminal</title>
+  <title>OrderBlock FX Flow Pro — No-Repaint Signal &amp; Risk Terminal</title>
   <style>
     :root {
       --bg-base: #070b14;
@@ -827,9 +827,9 @@
         <div>
           <div class="brand-title">
             OrderBlock <span class="accent">FX Flow</span>
-            <span class="pro-tag">Auto Entry Trigger + SMC</span>
+            <span class="pro-tag">Closed-Candle + Signal Lock</span>
           </div>
-          <div class="brand-sub">Direct Buy/Sell Entry Signals • Candle Rejection Trigger • HTF Alignment &amp; ATR Risk</div>
+          <div class="brand-sub">No-Repaint Closed Candle Trigger • Sticky Signal Lock • SMC &amp; ATR Risk</div>
         </div>
       </div>
 
@@ -892,16 +892,16 @@
     <section class="kpi-grid">
       <div class="kpi-card clickable" id="kpiReadyCard" style="border-color: rgba(16, 185, 129, 0.45); background: linear-gradient(145deg, #0e1422 0%, rgba(16, 185, 129, 0.08) 100%);">
         <div class="kpi-top">
-          <span class="kpi-label">⚡ Live Entry Signals Now</span>
+          <span class="kpi-label">⚡ Locked Entry Signals</span>
           <span class="badge badge-strong-buy" id="kpiReadyBadge">ACTIVE TRIGGER</span>
         </div>
         <div class="kpi-main">
           <div>
-            <div style="font-size:1.15rem; font-weight:800;" id="kpiReadyPair">XAU/USD</div>
-            <div class="mono text-green" style="font-size:0.72rem;" id="kpiReadyReason">OB Tap + Bull Engulfing</div>
+            <div style="font-size:1.15rem; font-weight:800;" id="kpiReadyPair">GBP/USD</div>
+            <div class="mono text-green" style="font-size:0.72rem;" id="kpiReadyReason">Closed Pin Bar • Locked</div>
           </div>
           <div class="text-right">
-            <span class="kpi-big-num text-green" id="kpiReadyCount">3</span>
+            <span class="kpi-big-num text-green" id="kpiReadyCount">2</span>
             <div style="font-size:0.65rem; color:var(--text-secondary);">Pairs Ready</div>
           </div>
         </div>
@@ -918,7 +918,7 @@
         </div>
         <div class="kpi-main">
           <div>
-            <div style="font-size:1.15rem; font-weight:800;" id="kpiBestPair">XAU/USD</div>
+            <div style="font-size:1.15rem; font-weight:800;" id="kpiBestPair">GBP/USD</div>
             <div class="mono text-cyan" style="font-size:0.72rem;" id="kpiBestTags">OB + FVG • 1H BULL</div>
           </div>
           <div class="text-right">
@@ -964,11 +964,11 @@
         </div>
         <div class="kpi-main">
           <div>
-            <div style="font-size:1.15rem; font-weight:800;" id="kpiBuyerPair">XAU/USD</div>
-            <div class="mono text-green" style="font-size:0.73rem;" id="kpiBuyerPips">2654.40 (+68.5p)</div>
+            <div style="font-size:1.15rem; font-weight:800;" id="kpiBuyerPair">GBP/USD</div>
+            <div class="mono text-green" style="font-size:0.73rem;" id="kpiBuyerPips">1.2684 (+36.0p)</div>
           </div>
           <div class="text-right">
-            <span class="kpi-big-num text-green" id="kpiBuyerPct">79%</span>
+            <span class="kpi-big-num text-green" id="kpiBuyerPct">73%</span>
             <div style="font-size:0.63rem; text-transform:uppercase; color:#6ee7b7; font-weight:700;">Buy Vol</div>
           </div>
         </div>
@@ -986,10 +986,10 @@
         <div class="kpi-main">
           <div>
             <div style="font-size:1.15rem; font-weight:800;" id="kpiSellerPair">EUR/USD</div>
-            <div class="mono text-red" style="font-size:0.73rem;" id="kpiSellerPips">1.0532 (-34.2p)</div>
+            <div class="mono text-red" style="font-size:0.73rem;" id="kpiSellerPips">1.0532 (-34.0p)</div>
           </div>
           <div class="text-right">
-            <span class="kpi-big-num text-red" id="kpiSellerPct">75%</span>
+            <span class="kpi-big-num text-red" id="kpiSellerPct">76%</span>
             <div style="font-size:0.63rem; text-transform:uppercase; color:#fda4af; font-weight:700;">Sell Vol</div>
           </div>
         </div>
@@ -1033,12 +1033,12 @@
     <section class="table-card">
       <div class="table-header-bar">
         <div>
-          <strong style="font-size:0.88rem;">Live Trade Entry Signal &amp; SMC Order Flow Matrix</strong>
-          <span class="text-muted" style="font-size:0.72rem; margin-left:8px;">(Jab <strong>🚀 BUY NOW</strong> ya <strong>🔻 SELL NOW</strong> dikhe, tab click karke Entry/SL/TP copy karein)</span>
+          <strong style="font-size:0.88rem;">Closed-Candle Entry Signal &amp; SMC Order Flow Matrix</strong>
+          <span class="text-muted" style="font-size:0.72rem; margin-left:8px;">(Signals <strong>Closed Candle</strong> par confirm hote hain aur <strong>3 candles tak lock</strong> rehte hain—chalti candle mein flip nahi hote)</span>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:12px; font-size:0.71rem; color:var(--text-secondary);">
-          <span><strong class="text-green">🚀 BUY NOW:</strong> Demand OB + Bull Candle</span>
-          <span><strong class="text-red">🔻 SELL NOW:</strong> Supply OB + Bear Candle</span>
+          <span><strong class="text-green">🚀 BUY NOW:</strong> Closed Bullish Rejection in Demand OB</span>
+          <span><strong class="text-red">🔻 SELL NOW:</strong> Closed Bearish Rejection in Supply OB</span>
           <span><strong class="text-amber">⏳ WAIT:</strong> Retest Pending</span>
         </div>
       </div>
@@ -1049,7 +1049,7 @@
             <tr>
               <th>Pair &amp; Feed</th>
               <th class="text-center">Entry Action Signal</th>
-              <th class="text-center">Candle Trigger</th>
+              <th class="text-center">Closed Candle Trigger</th>
               <th class="text-center">Score</th>
               <th class="text-right">Bid / Ask &amp; Spread</th>
               <th style="min-width:190px;">Buy vs. Sell Pressure</th>
@@ -1070,7 +1070,7 @@
   </main>
 
   <footer>
-    OrderBlock FX Flow Pro • Automated Candle Rejection Trigger, SMC (OB + FVG + Liquidity Sweep), HTF Bias &amp; ATR Position Calculator.
+    OrderBlock FX Flow Pro • Closed-Candle Confirmation, Sticky Signal Lock, SMC (OB + FVG) &amp; ATR Position Calculator.
   </footer>
 
   <!-- ORDER BLOCK, FVG & RISK CALCULATOR MODAL -->
@@ -1078,19 +1078,19 @@
     <div class="modal-dialog">
       <div class="modal-header">
         <div style="display:flex; align-items:center; gap:12px;">
-          <div class="pair-badge-icon" id="modalIcon">XAU</div>
+          <div class="pair-badge-icon" id="modalIcon">GBP</div>
           <div>
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-              <h3 style="font-size:1.02rem; font-weight:800;" id="modalTitle">XAU/USD — Spot Gold / US Dollar</h3>
+              <h3 style="font-size:1.02rem; font-weight:800;" id="modalTitle">GBP/USD — British Pound / US Dollar</h3>
               <span class="pro-tag" id="modalTfTag">5M</span>
               <span class="entry-signal-pill sig-buy-now" id="modalEntrySignalTag">🚀 BUY NOW</span>
               <span class="score-pill score-a" id="modalScoreTag">SCORE 92</span>
             </div>
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:3px; font-size:0.76rem;" class="mono">
-              <span>Bid: <strong id="modalBid">2654.40</strong></span>
-              <span>Ask: <strong id="modalAsk">2654.62</strong></span>
-              <span class="text-green fw-bold" id="modalPips">+68.5 pips</span>
-              <span class="text-muted">Trigger: <strong id="modalTriggerText" class="text-cyan">Bullish Engulfing</strong></span>
+              <span>Bid: <strong id="modalBid">1.2684</strong></span>
+              <span>Ask: <strong id="modalAsk">1.2692</strong></span>
+              <span class="text-green fw-bold" id="modalPips">+36.0 pips</span>
+              <span class="text-muted">Closed Trigger: <strong id="modalTriggerText" class="text-cyan">Bullish Pin Bar</strong></span>
             </div>
           </div>
         </div>
@@ -1108,10 +1108,10 @@
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
             <div>
               <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--emerald-bright);" id="modalDecisionHeadline">
-                ✅ ALL 5 ENTRY CONDITIONS CONFIRMED — EXECUTE TRADE PLAN BELOW
+                ✅ CLOSED CANDLE TRIGGER CONFIRMED &amp; SIGNAL LOCKED
               </div>
               <div style="font-size:0.76rem; color:var(--text-primary); margin-top:3px;" id="modalDecisionDesc">
-                Price tapped Bullish Demand OB + FVG zone, 1H HTF trend is BULLISH, and recent candle closed with strong bullish rejection.
+                Signal confirmed on closed candle and locked for stability.
               </div>
             </div>
             <div style="display:flex; gap:6px;">
@@ -1152,10 +1152,10 @@
           </div>
 
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-top:10px; padding-top:8px; border-top:1px solid var(--border-subtle); font-size:0.75rem;" class="mono">
-            <span>Entry Price: <strong style="color:#fff;" id="modalEntryLevel">2648.50</strong></span>
-            <span>Stop-Loss (SL): <strong class="text-red" id="modalSlLevel">2641.00</strong></span>
-            <span>Take-Profit 1 (1:2): <strong class="text-green" id="modalTp1Level">2663.50</strong></span>
-            <span>Take-Profit 2 (1:3): <strong class="text-cyan" id="modalTp2Level">2671.00</strong></span>
+            <span>Entry Price: <strong style="color:#fff;" id="modalEntryLevel">1.2684</strong></span>
+            <span>Stop-Loss (SL): <strong class="text-red" id="modalSlLevel">1.2660</strong></span>
+            <span>Take-Profit 1 (1:2): <strong class="text-green" id="modalTp1Level">1.2732</strong></span>
+            <span>Take-Profit 2 (1:3): <strong class="text-cyan" id="modalTp2Level">1.2756</strong></span>
           </div>
         </div>
 
@@ -1165,7 +1165,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <div>
                 <div style="font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">SMC Order Block, FVG &amp; Entry Trigger Map</div>
-                <div style="font-size:0.69rem; color:var(--text-secondary);">Green: Demand OB • Red: Supply OB • Purple: FVG Gap</div>
+                <div style="font-size:0.69rem; color:var(--text-secondary);">Green: Demand OB • Red: Supply OB • Purple: FVG Gap • Last candle = Live (Unclosed)</div>
               </div>
               <span class="badge badge-smc-bull" id="modalSmcStatus">Bullish Demand OB</span>
             </div>
@@ -1175,8 +1175,8 @@
             </div>
 
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-top:9px; font-size:0.71rem; color:var(--text-secondary);" class="mono">
-              <span>OB Range: <strong style="color:#fff;" id="modalObRange">2646.00 - 2651.50</strong></span>
-              <span>FVG Zone: <strong class="text-purple" id="modalFvgRange">2651.50 - 2653.20</strong></span>
+              <span>OB Range: <strong style="color:#fff;" id="modalObRange">1.2668 - 1.2688</strong></span>
+              <span>FVG Zone: <strong class="text-purple" id="modalFvgRange">1.2688 - 1.2704</strong></span>
               <span>Liquidity: <strong class="text-amber" id="modalSweepText">SSL Swept</strong></span>
             </div>
           </div>
@@ -1185,12 +1185,12 @@
           <div style="display:flex; flex-direction:column; gap:12px;">
             <div class="panel-box">
               <div style="display:flex; justify-content:space-between; font-size:0.74rem; margin-bottom:5px;" class="mono">
-                <span class="text-green fw-bold">BUY: <span id="modalBuyPct">78%</span> (<span id="modalBuyLots">18.4K</span>)</span>
-                <span class="text-red fw-bold">SELL: <span id="modalSellPct">22%</span> (<span id="modalSellLots">5.2K</span>)</span>
+                <span class="text-green fw-bold">BUY: <span id="modalBuyPct">73%</span> (<span id="modalBuyLots">16.8K</span>)</span>
+                <span class="text-red fw-bold">SELL: <span id="modalSellPct">27%</span> (<span id="modalSellLots">6.2K</span>)</span>
               </div>
               <div class="dual-bar-track" style="height:10px;">
-                <div class="dual-bar-buy" id="modalBuyBar" style="width:78%;"></div>
-                <div class="dual-bar-sell" id="modalSellBar" style="width:22%;"></div>
+                <div class="dual-bar-buy" id="modalBuyBar" style="width:73%;"></div>
+                <div class="dual-bar-sell" id="modalSellBar" style="width:27%;"></div>
               </div>
             </div>
 
@@ -1252,7 +1252,7 @@
       <div class="modal-header">
         <div>
           <h3 style="font-size:1rem; font-weight:800;">Live Forex API Connection (Twelve Data)</h3>
-          <div style="font-size:0.72rem; color:var(--text-secondary);">Real-time OHLC candles, Candle Rejection &amp; Entry Signal scanner</div>
+          <div style="font-size:0.72rem; color:var(--text-secondary);">Closed-Candle Rejection &amp; Locked Signal scanner</div>
         </div>
         <button class="btn-control" id="closeApiModalBtn">✕</button>
       </div>
@@ -1262,11 +1262,11 @@
           <input type="text" id="apiKeyInput" class="search-input" style="padding-left:12px; font-family:var(--font-mono);" placeholder="Enter Twelve Data API Key..." />
           <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.72rem;">
             <span id="apiStatusText" class="text-green fw-bold">● Connected to Twelve Data Live Feed</span>
-            <span class="text-muted">Rate-Limit Safe Batching</span>
+            <span class="text-muted">Closed-Candle No-Repaint Mode</span>
           </div>
         </div>
         <div style="font-size:0.73rem; color:var(--text-secondary); line-height:1.5;">
-          Free tier allows 8 API credits per minute. Our scanner rotates your core pairs (<strong>EUR/USD, GBP/USD, USD/JPY, XAU/USD, AUD/USD, USD/CAD</strong>) automatically and triggers <strong>BUY NOW / SELL NOW</strong> signals when a live rejection candle closes inside an Order Block.
+          Signals are evaluated on the <strong>last closed candle</strong> (not the unclosed running candle) and stay <strong>locked for up to 3 candles</strong> once triggered so you never see sudden <code>BUY NOW → WAIT</code> flip-flops.
         </div>
         <div style="display:flex; justify-content:flex-end; gap:8px;">
           <button class="btn-control" id="useSimModeBtn">Switch to Demo Sim</button>
@@ -1279,7 +1279,7 @@
   <!-- TOAST ALERT BANNER -->
   <div class="toast-banner" id="toastBanner">
     <span style="font-size:1.1rem;">🚀</span>
-    <span id="toastMessage">Entry trigger detected!</span>
+    <span id="toastMessage">Locked entry trigger detected!</span>
   </div>
 
   <script>
@@ -1309,8 +1309,9 @@
         liquiditySweep: 'BSL Swept',
         htfBias: 'BEAR',
         atOrderBlock: true,
-        candleTrigger: 'Bearish Engulfing',
+        candleTrigger: 'Closed Bear Engulfing',
         hasCandleRejection: true,
+        lockedSignal: { code: 'SELL_NOW', remainingBars: 3, triggerText: 'Closed Bear Engulfing' },
         dataSource: 'SIM',
         lastTick: null,
         realCandles: null
@@ -1340,8 +1341,9 @@
         liquiditySweep: 'SSL Swept',
         htfBias: 'BULL',
         atOrderBlock: true,
-        candleTrigger: 'Bullish Pin Bar',
+        candleTrigger: 'Closed Bull Pin Bar',
         hasCandleRejection: true,
+        lockedSignal: { code: 'BUY_NOW', remainingBars: 3, triggerText: 'Closed Bull Pin Bar' },
         dataSource: 'SIM',
         lastTick: null,
         realCandles: null
@@ -1373,6 +1375,7 @@
         atOrderBlock: false,
         candleTrigger: 'Wait Pullback to OB',
         hasCandleRejection: false,
+        lockedSignal: null,
         dataSource: 'SIM',
         lastTick: null,
         realCandles: null
@@ -1390,20 +1393,21 @@
         spreadPips: 1.8,
         normalSpread: 2.5,
         atrPips: 18.5,
-        buyPct: 81,
-        buyLots: 28400,
-        sellLots: 6620,
+        buyPct: 64,
+        buyLots: 22400,
+        sellLots: 12600,
         smcStatus: 'Bullish Demand OB',
-        obLow: 2650.00,
-        obHigh: 2655.20,
+        obLow: 2648.00,
+        obHigh: 2653.50,
         hasFvg: true,
         fvgLow: 2655.20,
         fvgHigh: 2658.40,
         liquiditySweep: 'SSL Swept',
         htfBias: 'BULL',
         atOrderBlock: true,
-        candleTrigger: 'Bullish Rejection Close',
-        hasCandleRejection: true,
+        candleTrigger: 'Awaiting Closed Candle',
+        hasCandleRejection: false,
+        lockedSignal: null,
         dataSource: 'SIM',
         lastTick: null,
         realCandles: null
@@ -1433,8 +1437,9 @@
         liquiditySweep: 'BSL Swept',
         htfBias: 'BEAR',
         atOrderBlock: true,
-        candleTrigger: 'Confirming Red Candle...',
+        candleTrigger: 'Awaiting Closed Candle',
         hasCandleRejection: false,
+        lockedSignal: null,
         dataSource: 'SIM',
         lastTick: null,
         realCandles: null
@@ -1464,8 +1469,9 @@
         liquiditySweep: 'No Sweep',
         htfBias: 'BULL',
         atOrderBlock: true,
-        candleTrigger: 'Confirming Green Candle...',
+        candleTrigger: 'Awaiting Closed Candle',
         hasCandleRejection: false,
+        lockedSignal: null,
         dataSource: 'SIM',
         lastTick: null,
         realCandles: null
@@ -1497,6 +1503,7 @@
         atOrderBlock: false,
         candleTrigger: 'Wait Pullback to OB',
         hasCandleRejection: false,
+        lockedSignal: null,
         dataSource: 'SIM',
         lastTick: null,
         realCandles: null
@@ -1528,6 +1535,7 @@
         atOrderBlock: false,
         candleTrigger: 'Choppy / No Bias',
         hasCandleRejection: false,
+        lockedSignal: null,
         dataSource: 'SIM',
         lastTick: null,
         realCandles: null
@@ -1631,6 +1639,18 @@
       return Math.min(99, Math.max(15, score));
     }
 
+    function checkInvalidation(pair) {
+      if (!pair.lockedSignal) return false;
+      const pipSize = 1 / pair.pipMultiplier;
+      const levels = getTradeLevels(pair);
+      if (pair.lockedSignal.code === 'BUY_NOW') {
+        if (pair.bid <= levels.sl || pair.buyPct < 45) return true;
+      } else if (pair.lockedSignal.code === 'SELL_NOW') {
+        if (pair.bid >= levels.sl || pair.buyPct > 55) return true;
+      }
+      return false;
+    }
+
     function getEntryDecision(pair) {
       const score = computeConfluenceScore(pair);
       const htfOk = isHtfAligned(pair);
@@ -1650,41 +1670,68 @@
         };
       }
 
+      if (pair.lockedSignal && pair.lockedSignal.remainingBars > 0 && !checkInvalidation(pair)) {
+        const isBuy = pair.lockedSignal.code === 'BUY_NOW';
+        return {
+          code: pair.lockedSignal.code,
+          isReady: true,
+          priority: 4,
+          label: isBuy
+            ? `🚀 BUY NOW (🔒 ${pair.lockedSignal.remainingBars})`
+            : `🔻 SELL NOW (🔒 ${pair.lockedSignal.remainingBars})`,
+          cls: isBuy ? 'sig-buy-now' : 'sig-sell-now',
+          headline: isBuy
+            ? `🔒 BUY SIGNAL LOCKED (${pair.lockedSignal.remainingBars} Candles Left) — NO REPAINT`
+            : `🔒 SELL SIGNAL LOCKED (${pair.lockedSignal.remainingBars} Candles Left) — NO REPAINT`,
+          desc: `Confirmed on closed candle (${pair.lockedSignal.triggerText}). Signal stays locked for ${pair.lockedSignal.remainingBars} more closed candles unless SL or opposite bias breaks.`
+        };
+      }
+
       if (isBull && pair.atOrderBlock && pair.hasCandleRejection && htfOk && score >= 75) {
+        pair.lockedSignal = {
+          code: 'BUY_NOW',
+          remainingBars: 3,
+          triggerText: pair.candleTrigger
+        };
         return {
           code: 'BUY_NOW',
           isReady: true,
           priority: 4,
-          label: '🚀 BUY NOW',
+          label: '🚀 BUY NOW (🔒 3)',
           cls: 'sig-buy-now',
-          headline: '✅ BUY TRIGGER CONFIRMED — ENTER LONG NOW',
-          desc: `Price tapped Bullish Demand OB, 1H trend is BULLISH, Buy Flow is ${pair.buyPct}%, and ${pair.candleTrigger} confirmed rejection.`
+          headline: '✅ CLOSED CANDLE BUY TRIGGER — LOCKED FOR 3 CANDLES',
+          desc: `Confirmed on closed candle (${pair.candleTrigger}) inside Demand OB with 1H BULL bias. Locked so it will not flip to WAIT on next tick.`
         };
       }
 
       if (isBear && pair.atOrderBlock && pair.hasCandleRejection && htfOk && score >= 75) {
+        pair.lockedSignal = {
+          code: 'SELL_NOW',
+          remainingBars: 3,
+          triggerText: pair.candleTrigger
+        };
         return {
           code: 'SELL_NOW',
           isReady: true,
           priority: 4,
-          label: '🔻 SELL NOW',
+          label: '🔻 SELL NOW (🔒 3)',
           cls: 'sig-sell-now',
-          headline: '✅ SELL TRIGGER CONFIRMED — ENTER SHORT NOW',
-          desc: `Price tapped Bearish Supply OB, 1H trend is BEARISH, Sell Flow is ${100 - pair.buyPct}%, and ${pair.candleTrigger} confirmed rejection.`
+          headline: '✅ CLOSED CANDLE SELL TRIGGER — LOCKED FOR 3 CANDLES',
+          desc: `Confirmed on closed candle (${pair.candleTrigger}) inside Supply OB with 1H BEAR bias. Locked so it will not flip to WAIT on next tick.`
         };
       }
 
       if ((isBull || isBear) && htfOk && score >= 62) {
         const reason = !pair.atOrderBlock
           ? 'Price is away from OB zone — wait for pullback into OB.'
-          : 'Price is in OB zone — wait for closing rejection candle.';
+          : 'Price is in OB zone — waiting for CLOSED candle rejection (current live candle ignored).';
         return {
           code: 'WAIT_RETEST',
           isReady: false,
           priority: 2,
-          label: '⏳ WAIT RETEST',
+          label: '⏳ WAIT CLOSE',
           cls: 'sig-wait-retest',
-          headline: '⏳ SETUP FORMING — DO NOT ENTER YET',
+          headline: '⏳ WAITING FOR CLOSED CANDLE CONFIRMATION — DO NOT ENTER YET',
           desc: reason
         };
       }
@@ -1702,13 +1749,15 @@
 
     function getTradeLevels(pair) {
       const pipSize = 1 / pair.pipMultiplier;
-      const isBull = pair.buyPct >= 50;
+      const isBull = pair.lockedSignal
+        ? pair.lockedSignal.code === 'BUY_NOW'
+        : pair.buyPct >= 50;
       const atrDist = Math.max(pair.atrPips, 4) * pipSize;
 
       const entry = pair.bid;
       const sl = isBull
-        ? pair.obLow - 0.65 * atrDist
-        : pair.obHigh + 0.65 * atrDist;
+        ? Math.min(entry - 3 * pipSize, pair.obLow - 0.65 * atrDist)
+        : Math.max(entry + 3 * pipSize, pair.obHigh + 0.65 * atrDist);
 
       const riskDist = Math.max(Math.abs(entry - sl), 3 * pipSize);
       const slPips = riskDist * pair.pipMultiplier;
@@ -1787,13 +1836,13 @@
         const primary = readyPairs[0];
         const dec = getEntryDecision(primary);
         document.getElementById('kpiReadyPair').textContent = `${primary.symbol} (${dec.code === 'BUY_NOW' ? 'BUY' : 'SELL'})`;
-        document.getElementById('kpiReadyReason').textContent = `${primary.candleTrigger} • Score ${computeConfluenceScore(primary)}`;
+        document.getElementById('kpiReadyReason').textContent = `${primary.candleTrigger} • Locked`;
         document.getElementById('kpiReadyReason').className = `mono ${dec.code === 'BUY_NOW' ? 'text-green' : 'text-red'}`;
-        document.getElementById('kpiReadyBadge').textContent = 'ENTER NOW';
+        document.getElementById('kpiReadyBadge').textContent = 'LOCKED SIGNAL';
         document.getElementById('kpiReadyBadge').className = `badge ${dec.code === 'BUY_NOW' ? 'badge-strong-buy' : 'badge-strong-sell'}`;
       } else {
-        document.getElementById('kpiReadyPair').textContent = 'Scanning OB...';
-        document.getElementById('kpiReadyReason').textContent = 'Waiting for Candle Close';
+        document.getElementById('kpiReadyPair').textContent = 'Scanning Close...';
+        document.getElementById('kpiReadyReason').textContent = 'Waiting Closed Candle';
         document.getElementById('kpiReadyReason').className = 'mono text-amber';
         document.getElementById('kpiReadyBadge').textContent = 'STANDBY';
         document.getElementById('kpiReadyBadge').className = 'badge badge-neutral';
@@ -2019,22 +2068,40 @@
         volume: parseFloat(v.volume || 0)
       }));
 
+      const prevLastCandle = pair.realCandles && pair.realCandles.length > 0
+        ? pair.realCandles[pair.realCandles.length - 1]
+        : null;
+      const currentLiveCandle = candles[candles.length - 1];
+      const newCandleClosed = prevLastCandle
+        ? Math.abs(currentLiveCandle.open - prevLastCandle.close) > 1e-8 || currentLiveCandle.open !== prevLastCandle.open
+        : false;
+
       pair.realCandles = candles;
       pair.dataSource = 'LIVE';
 
-      const latest = candles[candles.length - 1];
-      const prevCandle = candles[candles.length - 2];
+      const closedCandle = candles[candles.length - 2];
+      const beforeClosedCandle = candles[candles.length - 3] || closedCandle;
       const first = candles[0];
       const oldBid = pair.bid;
 
-      pair.bid = +latest.close.toFixed(pair.decimals);
+      pair.bid = +currentLiveCandle.close.toFixed(pair.decimals);
       pair.openPrice = +first.open.toFixed(pair.decimals);
 
       if (pair.bid > oldBid) pair.lastTick = 'UP';
       else if (pair.bid < oldBid) pair.lastTick = 'DOWN';
 
+      if (newCandleClosed && pair.lockedSignal && pair.lockedSignal.remainingBars > 0) {
+        pair.lockedSignal.remainingBars -= 1;
+        if (pair.lockedSignal.remainingBars <= 0) {
+          pair.lockedSignal = null;
+        }
+      }
+      if (checkInvalidation(pair)) {
+        pair.lockedSignal = null;
+      }
+
       let trSum = 0;
-      const trSlice = candles.slice(-14);
+      const trSlice = candles.slice(-15, -1);
       trSlice.forEach((c, i) => {
         if (i === 0) trSum += (c.high - c.low);
         else {
@@ -2042,18 +2109,18 @@
           trSum += Math.max(c.high - c.low, Math.abs(c.high - prevClose), Math.abs(c.low - prevClose));
         }
       });
-      pair.atrPips = Math.max(2.5, +((trSum / trSlice.length) * pair.pipMultiplier).toFixed(1));
+      pair.atrPips = Math.max(2.5, +((trSum / Math.max(1, trSlice.length)) * pair.pipMultiplier).toFixed(1));
 
       const midPrice = candles[Math.floor(candles.length / 2)].close;
-      if (latest.close > first.open && latest.close > midPrice) pair.htfBias = 'BULL';
-      else if (latest.close < first.open && latest.close < midPrice) pair.htfBias = 'BEAR';
+      if (closedCandle.close > first.open && closedCandle.close > midPrice) pair.htfBias = 'BULL';
+      else if (closedCandle.close < first.open && closedCandle.close < midPrice) pair.htfBias = 'BEAR';
       else pair.htfBias = 'NEUTRAL';
 
       let bullStrength = 0;
       let bearStrength = 0;
-      const recent = candles.slice(-10);
+      const closedWindow = candles.slice(-11, -1);
 
-      recent.forEach((c, idx) => {
+      closedWindow.forEach((c, idx) => {
         const weight = 1 + idx * 0.15;
         const range = Math.max(c.high - c.low, 1 / pair.pipMultiplier);
         const body = c.close - c.open;
@@ -2076,7 +2143,7 @@
       let foundBullFvg = null;
       let foundBearFvg = null;
 
-      for (let i = candles.length - 4; i >= 2; i--) {
+      for (let i = candles.length - 5; i >= 2; i--) {
         const prev = candles[i - 1];
         const c = candles[i];
         const next1 = candles[i + 1];
@@ -2094,18 +2161,18 @@
         if (!foundBearFvg && next1.high < prev.low) foundBearFvg = { low: next1.high, high: prev.low };
       }
 
-      const earlySlice = candles.slice(0, -5);
+      const earlySlice = candles.slice(0, -6);
       const earlyLow = Math.min(...earlySlice.map(x => x.low));
       const earlyHigh = Math.max(...earlySlice.map(x => x.high));
-      const recentLow = Math.min(...candles.slice(-5).map(x => x.low));
-      const recentHigh = Math.max(...candles.slice(-5).map(x => x.high));
+      const recentLow = Math.min(...candles.slice(-6, -1).map(x => x.low));
+      const recentHigh = Math.max(...candles.slice(-6, -1).map(x => x.high));
 
       const pipSize = 1 / pair.pipMultiplier;
       if (computedBuyPct >= 50 && foundBullOb) {
         pair.obLow = +foundBullOb.low.toFixed(pair.decimals);
         pair.obHigh = +foundBullOb.high.toFixed(pair.decimals);
         pair.smcStatus = 'Bullish Demand OB';
-        pair.atOrderBlock = pair.bid <= pair.obHigh + 18 * pipSize && pair.bid >= pair.obLow - 6 * pipSize;
+        pair.atOrderBlock = closedCandle.low <= pair.obHigh + 12 * pipSize && closedCandle.close >= pair.obLow - 6 * pipSize;
         pair.hasFvg = Boolean(foundBullFvg);
         if (foundBullFvg) {
           pair.fvgLow = +foundBullFvg.low.toFixed(pair.decimals);
@@ -2116,7 +2183,7 @@
         pair.obLow = +foundBearOb.low.toFixed(pair.decimals);
         pair.obHigh = +foundBearOb.high.toFixed(pair.decimals);
         pair.smcStatus = 'Bearish Supply OB';
-        pair.atOrderBlock = pair.bid >= pair.obLow - 18 * pipSize && pair.bid <= pair.obHigh + 6 * pipSize;
+        pair.atOrderBlock = closedCandle.high >= pair.obLow - 12 * pipSize && closedCandle.close <= pair.obHigh + 6 * pipSize;
         pair.hasFvg = Boolean(foundBearFvg);
         if (foundBearFvg) {
           pair.fvgLow = +foundBearFvg.low.toFixed(pair.decimals);
@@ -2124,7 +2191,7 @@
         }
         pair.liquiditySweep = recentHigh >= earlyHigh ? 'BSL Swept' : 'No Sweep';
       } else if (computedBuyPct >= 50) {
-        const swingLow = Math.min(...candles.slice(-8).map(x => x.low));
+        const swingLow = Math.min(...candles.slice(-9, -1).map(x => x.low));
         pair.obLow = +swingLow.toFixed(pair.decimals);
         pair.obHigh = +(swingLow + 8 * pipSize).toFixed(pair.decimals);
         pair.smcStatus = 'BOS Confirmed';
@@ -2132,7 +2199,7 @@
         pair.hasFvg = Boolean(foundBullFvg);
         pair.liquiditySweep = recentLow <= earlyLow ? 'SSL Swept' : 'No Sweep';
       } else {
-        const swingHigh = Math.max(...candles.slice(-8).map(x => x.high));
+        const swingHigh = Math.max(...candles.slice(-9, -1).map(x => x.high));
         pair.obHigh = +swingHigh.toFixed(pair.decimals);
         pair.obLow = +(swingHigh - 8 * pipSize).toFixed(pair.decimals);
         pair.smcStatus = 'CHoCH Reversal';
@@ -2141,52 +2208,52 @@
         pair.liquiditySweep = recentHigh >= earlyHigh ? 'BSL Swept' : 'No Sweep';
       }
 
-      const cRange = Math.max(latest.high - latest.low, pipSize);
-      const bodySize = Math.abs(latest.close - latest.open);
-      const lowerWick = Math.min(latest.open, latest.close) - latest.low;
-      const upperWick = latest.high - Math.max(latest.open, latest.close);
+      const cRange = Math.max(closedCandle.high - closedCandle.low, pipSize);
+      const bodySize = Math.abs(closedCandle.close - closedCandle.open);
+      const lowerWick = Math.min(closedCandle.open, closedCandle.close) - closedCandle.low;
+      const upperWick = closedCandle.high - Math.max(closedCandle.open, closedCandle.close);
 
       if (computedBuyPct >= 55) {
-        const isBullEngulfing = latest.close > latest.open && prevCandle.close < prevCandle.open && latest.close >= prevCandle.open;
-        const isBullPinBar = lowerWick > bodySize * 1.4 && (latest.close - latest.low) / cRange > 0.62;
-        const isStrongBullClose = latest.close > latest.open && (latest.close - latest.low) / cRange > 0.72;
+        const isBullEngulfing = closedCandle.close > closedCandle.open && beforeClosedCandle.close < beforeClosedCandle.open && closedCandle.close >= beforeClosedCandle.open;
+        const isBullPinBar = lowerWick > bodySize * 1.4 && (closedCandle.close - closedCandle.low) / cRange > 0.62;
+        const isStrongBullClose = closedCandle.close > closedCandle.open && (closedCandle.close - closedCandle.low) / cRange > 0.72;
 
         if (!pair.atOrderBlock) {
           pair.hasCandleRejection = false;
           pair.candleTrigger = 'Wait Pullback to OB';
         } else if (isBullEngulfing) {
           pair.hasCandleRejection = true;
-          pair.candleTrigger = 'Bullish Engulfing';
+          pair.candleTrigger = 'Closed Bull Engulfing';
         } else if (isBullPinBar) {
           pair.hasCandleRejection = true;
-          pair.candleTrigger = 'Bullish Pin Bar';
+          pair.candleTrigger = 'Closed Bull Pin Bar';
         } else if (isStrongBullClose) {
           pair.hasCandleRejection = true;
-          pair.candleTrigger = 'Bullish Rejection Close';
+          pair.candleTrigger = 'Closed Bull Rejection';
         } else {
           pair.hasCandleRejection = false;
-          pair.candleTrigger = 'Confirming Green Candle...';
+          pair.candleTrigger = 'Awaiting Closed Candle';
         }
       } else if (computedBuyPct <= 45) {
-        const isBearEngulfing = latest.close < latest.open && prevCandle.close > prevCandle.open && latest.close <= prevCandle.open;
-        const isBearPinBar = upperWick > bodySize * 1.4 && (latest.high - latest.close) / cRange > 0.62;
-        const isStrongBearClose = latest.close < latest.open && (latest.high - latest.close) / cRange > 0.72;
+        const isBearEngulfing = closedCandle.close < closedCandle.open && beforeClosedCandle.close > beforeClosedCandle.open && closedCandle.close <= beforeClosedCandle.open;
+        const isBearPinBar = upperWick > bodySize * 1.4 && (closedCandle.high - closedCandle.close) / cRange > 0.62;
+        const isStrongBearClose = closedCandle.close < closedCandle.open && (closedCandle.high - closedCandle.close) / cRange > 0.72;
 
         if (!pair.atOrderBlock) {
           pair.hasCandleRejection = false;
           pair.candleTrigger = 'Wait Pullback to OB';
         } else if (isBearEngulfing) {
           pair.hasCandleRejection = true;
-          pair.candleTrigger = 'Bearish Engulfing';
+          pair.candleTrigger = 'Closed Bear Engulfing';
         } else if (isBearPinBar) {
           pair.hasCandleRejection = true;
-          pair.candleTrigger = 'Bearish Pin Bar';
+          pair.candleTrigger = 'Closed Bear Pin Bar';
         } else if (isStrongBearClose) {
           pair.hasCandleRejection = true;
-          pair.candleTrigger = 'Bearish Rejection Close';
+          pair.candleTrigger = 'Closed Bear Rejection';
         } else {
           pair.hasCandleRejection = false;
-          pair.candleTrigger = 'Confirming Red Candle...';
+          pair.candleTrigger = 'Awaiting Closed Candle';
         }
       } else {
         pair.hasCandleRejection = false;
@@ -2262,23 +2329,28 @@
         p.lastTick = null;
         if (!pickedIndices.includes(idx)) return;
 
-        const deltaPct = Math.floor(Math.random() * 7) - 3;
-        const nextBuyPct = Math.min(88, Math.max(15, p.buyPct + deltaPct));
-        p.buyPct = nextBuyPct;
-
         const pipSize = 1 / p.pipMultiplier;
-        const pipDelta = (deltaPct * 0.45) + ((Math.random() - 0.48) * 1.4);
+        const pipDelta = (Math.random() - 0.48) * 1.4;
         const oldBid = p.bid;
         p.bid = +(p.bid + pipDelta * pipSize).toFixed(p.decimals);
         p.spreadPips = Math.max(0.4, +(p.spreadPips + (Math.random() * 0.2 - 0.1)).toFixed(1));
 
-        const newBuyLots = Math.floor((Math.random() * 240 + 60) * (nextBuyPct / 50));
-        const newSellLots = Math.floor((Math.random() * 240 + 60) * ((100 - nextBuyPct) / 50));
+        if (!p.lockedSignal) {
+          const deltaPct = Math.floor(Math.random() * 5) - 2;
+          p.buyPct = Math.min(86, Math.max(16, p.buyPct + deltaPct));
+        }
+
+        const newBuyLots = Math.floor((Math.random() * 200 + 50) * (p.buyPct / 50));
+        const newSellLots = Math.floor((Math.random() * 200 + 50) * ((100 - p.buyPct) / 50));
         p.buyLots += newBuyLots;
         p.sellLots += newSellLots;
 
         if (p.bid > oldBid) p.lastTick = 'UP';
         else if (p.bid < oldBid) p.lastTick = 'DOWN';
+
+        if (checkInvalidation(p)) {
+          p.lockedSignal = null;
+        }
       });
 
       updateKpis();
@@ -2305,8 +2377,6 @@
       const tfFactor = { '1M': 0.85, '5M': 1.0, '15M': 1.35, '1H': 2.1, '4H': 3.4 }[tf] || 1.0;
 
       pairs.forEach(p => {
-        const shift = Math.floor(Math.random() * 11) - 5;
-        p.buyPct = Math.min(86, Math.max(16, p.buyPct + shift));
         const pipSize = 1 / p.pipMultiplier;
         const zoneWidth = 12 * tfFactor * pipSize;
         p.atrPips = +(p.atrPips * (tfFactor > 1 ? 1.15 : 0.95)).toFixed(1);
@@ -2314,17 +2384,9 @@
         if (p.buyPct >= 50) {
           p.obHigh = +(p.bid + 2 * pipSize).toFixed(p.decimals);
           p.obLow = +(p.obHigh - zoneWidth).toFixed(p.decimals);
-          p.smcStatus = p.buyPct > 62 ? 'Bullish Demand OB' : 'BOS Confirmed';
-          p.atOrderBlock = p.buyPct > 62;
-          p.hasCandleRejection = p.buyPct > 68;
-          p.candleTrigger = p.hasCandleRejection ? 'Bullish Engulfing' : 'Confirming Green Candle...';
         } else {
           p.obLow = +(p.bid - 2 * pipSize).toFixed(p.decimals);
           p.obHigh = +(p.obLow + zoneWidth).toFixed(p.decimals);
-          p.smcStatus = p.buyPct < 38 ? 'Bearish Supply OB' : 'CHoCH Reversal';
-          p.atOrderBlock = p.buyPct < 38;
-          p.hasCandleRejection = p.buyPct < 32;
-          p.candleTrigger = p.hasCandleRejection ? 'Bearish Engulfing' : 'Confirming Red Candle...';
         }
       });
 
@@ -2643,6 +2705,7 @@
         const cx = 14 + idx * stepX + stepX / 2;
         const isUp = c.close >= c.open;
         const color = isUp ? '#10b981' : '#f43f5e';
+        const isUnclosed = idx === count - 1;
 
         ctx.strokeStyle = color;
         ctx.lineWidth = 1.4;
@@ -2653,8 +2716,14 @@
 
         const yTop = toY(Math.max(c.open, c.close));
         const yBot = toY(Math.min(c.open, c.close));
-        ctx.fillStyle = color;
-        ctx.fillRect(cx - bodyW / 2, yTop, bodyW, Math.max(2, yBot - yTop));
+        if (isUnclosed) {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.6;
+          ctx.strokeRect(cx - bodyW / 2, yTop, bodyW, Math.max(2, yBot - yTop));
+        } else {
+          ctx.fillStyle = color;
+          ctx.fillRect(cx - bodyW / 2, yTop, bodyW, Math.max(2, yBot - yTop));
+        }
       });
 
       const curY = toY(pair.bid);
@@ -2675,20 +2744,20 @@
       if (decision.isReady) {
         const isBuySig = decision.code === 'BUY_NOW';
         ctx.fillStyle = isBuySig ? 'rgba(16, 185, 129, 0.24)' : 'rgba(244, 63, 94, 0.24)';
-        ctx.fillRect(12, 8, 260, 21);
+        ctx.fillRect(12, 8, 285, 21);
         ctx.strokeStyle = isBuySig ? '#10b981' : '#f43f5e';
-        ctx.strokeRect(12, 8, 260, 21);
+        ctx.strokeRect(12, 8, 285, 21);
         ctx.fillStyle = isBuySig ? '#34d399' : '#fb7185';
         ctx.font = '800 10px sans-serif';
         ctx.fillText(`${decision.label} • ${pair.candleTrigger.toUpperCase()}`, 19, 22);
       } else if (pair.atOrderBlock) {
         ctx.fillStyle = 'rgba(245, 158, 11, 0.2)';
-        ctx.fillRect(12, 8, 240, 21);
+        ctx.fillRect(12, 8, 270, 21);
         ctx.strokeStyle = '#f59e0b';
-        ctx.strokeRect(12, 8, 240, 21);
+        ctx.strokeRect(12, 8, 270, 21);
         ctx.fillStyle = '#fbbf24';
         ctx.font = '700 10px sans-serif';
-        ctx.fillText('⏳ IN OB ZONE — WAIT CANDLE CLOSE', 19, 22);
+        ctx.fillText('⏳ IN OB ZONE — WAITING CLOSED CANDLE', 19, 22);
       }
     }
 
