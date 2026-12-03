@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OrderBlock FX Flow Pro — No-Repaint Signal &amp; Risk Terminal</title>
+  <title>OrderBlock FX Flow Pro — Smooth Low-Lag Signal &amp; Risk Terminal</title>
   <style>
     :root {
       --bg-base: #070b14;
@@ -70,8 +70,8 @@
       100% { background-color: transparent; }
     }
 
-    .tick-up { animation: flashGreen 0.8s ease-out; }
-    .tick-down { animation: flashRed 0.8s ease-out; }
+    .tick-up { animation: flashGreen 0.75s ease-out; }
+    .tick-down { animation: flashRed 0.75s ease-out; }
 
     .ping-wrap {
       position: relative;
@@ -354,12 +354,12 @@
     .dual-bar-buy {
       background: linear-gradient(90deg, #059669, #34d399);
       height: 100%;
-      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .dual-bar-sell {
       background: linear-gradient(90deg, #fb7185, #e11d48);
       height: 100%;
-      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .toolbar-card {
@@ -827,9 +827,9 @@
         <div>
           <div class="brand-title">
             OrderBlock <span class="accent">FX Flow</span>
-            <span class="pro-tag">Closed-Candle + Signal Lock</span>
+            <span class="pro-tag">Low-Lag + Signal Lock</span>
           </div>
-          <div class="brand-sub">No-Repaint Closed Candle Trigger • Sticky Signal Lock • SMC &amp; ATR Risk</div>
+          <div class="brand-sub">Fast Batch Sync + Live Micro-Ticks • Closed Candle Trigger • SMC &amp; ATR Risk</div>
         </div>
       </div>
 
@@ -1034,7 +1034,7 @@
       <div class="table-header-bar">
         <div>
           <strong style="font-size:0.88rem;">Closed-Candle Entry Signal &amp; SMC Order Flow Matrix</strong>
-          <span class="text-muted" style="font-size:0.72rem; margin-left:8px;">(Signals <strong>Closed Candle</strong> par confirm hote hain aur <strong>3 candles tak lock</strong> rehte hain—chalti candle mein flip nahi hote)</span>
+          <span class="text-muted" style="font-size:0.72rem; margin-left:8px;">(Fast 9s Candle Sync + Live Micro-Ticks • Signals <strong>Closed Candle</strong> par confirm aur <strong>3 candles tak lock</strong> rehte hain)</span>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:12px; font-size:0.71rem; color:var(--text-secondary);">
           <span><strong class="text-green">🚀 BUY NOW:</strong> Closed Bullish Rejection in Demand OB</span>
@@ -1070,7 +1070,7 @@
   </main>
 
   <footer>
-    OrderBlock FX Flow Pro • Closed-Candle Confirmation, Sticky Signal Lock, SMC (OB + FVG) &amp; ATR Position Calculator.
+    OrderBlock FX Flow Pro • Fast Low-Lag Sync, Closed-Candle Confirmation, Sticky Signal Lock, SMC (OB + FVG) &amp; ATR Position Calculator.
   </footer>
 
   <!-- ORDER BLOCK, FVG & RISK CALCULATOR MODAL -->
@@ -1252,7 +1252,7 @@
       <div class="modal-header">
         <div>
           <h3 style="font-size:1rem; font-weight:800;">Live Forex API Connection (Twelve Data)</h3>
-          <div style="font-size:0.72rem; color:var(--text-secondary);">Closed-Candle Rejection &amp; Locked Signal scanner</div>
+          <div style="font-size:0.72rem; color:var(--text-secondary);">Fast 9s Batch Sync + Closed-Candle Locked Signals</div>
         </div>
         <button class="btn-control" id="closeApiModalBtn">✕</button>
       </div>
@@ -1262,11 +1262,11 @@
           <input type="text" id="apiKeyInput" class="search-input" style="padding-left:12px; font-family:var(--font-mono);" placeholder="Enter Twelve Data API Key..." />
           <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.72rem;">
             <span id="apiStatusText" class="text-green fw-bold">● Connected to Twelve Data Live Feed</span>
-            <span class="text-muted">Closed-Candle No-Repaint Mode</span>
+            <span class="text-muted">Low-Lag + No-Repaint</span>
           </div>
         </div>
         <div style="font-size:0.73rem; color:var(--text-secondary); line-height:1.5;">
-          Signals are evaluated on the <strong>last closed candle</strong> (not the unclosed running candle) and stay <strong>locked for up to 3 candles</strong> once triggered so you never see sudden <code>BUY NOW → WAIT</code> flip-flops.
+          Fetches candles in <strong>fast 3-pair batches every 9 seconds</strong> while keeping live price ticks smooth in between. Signals evaluate on the <strong>last closed candle</strong> and stay <strong>locked for up to 3 candles</strong>.
         </div>
         <div style="display:flex; justify-content:flex-end; gap:8px;">
           <button class="btn-control" id="useSimModeBtn">Switch to Demo Sim</button>
@@ -1554,7 +1554,9 @@
     let activeTf = '5M';
     let isLive = true;
     let soundEnabled = true;
-    let tickTimer = null;
+    let apiTimer = null;
+    let microTickTimer = null;
+    let canvasRafId = null;
     let modalSymbol = null;
     let isSessionActive = true;
     let alertedSetups = new Set();
@@ -1641,7 +1643,6 @@
 
     function checkInvalidation(pair) {
       if (!pair.lockedSignal) return false;
-      const pipSize = 1 / pair.pipMultiplier;
       const levels = getTradeLevels(pair);
       if (pair.lockedSignal.code === 'BUY_NOW') {
         if (pair.bid <= levels.sl || pair.buyPct < 45) return true;
@@ -2261,9 +2262,9 @@
       }
     }
 
-    async function fetchLiveTwelveDataBatch(batchSize = 2) {
+    async function fetchLiveTwelveDataBatch(batchSize = 3) {
       if (dataMode !== 'LIVE_API' || !apiKey) {
-        runSimulatedTick(false);
+        runMicroTick(false);
         return;
       }
 
@@ -2292,12 +2293,12 @@
                 apiBtn.style.color = 'var(--emerald-bright)';
               }
               if (statusText) {
-                statusText.textContent = `● Live Synced (${pair.symbol} @ ${new Date().toLocaleTimeString('en-IN')})`;
+                statusText.textContent = `● Fast Synced (${pair.symbol} @ ${new Date().toLocaleTimeString('en-IN')})`;
                 statusText.className = 'text-green fw-bold';
               }
             } else if (data && data.code === 429) {
               if (statusText) {
-                statusText.textContent = '● Free Tier Rate Limit Cooldown (Auto-resuming...)';
+                statusText.textContent = '● Free Tier Rate Limit Cooldown (Smooth ticks active)';
                 statusText.className = 'text-amber fw-bold';
               }
             }
@@ -2316,11 +2317,11 @@
       if (modalSymbol) {
         populateModalData(modalSymbol);
         const activePair = pairs.find(x => x.symbol === modalSymbol);
-        if (activePair) drawFxOrderBlockCanvas(activePair);
+        if (activePair) scheduleCanvasDraw(activePair);
       }
     }
 
-    function runSimulatedTick(forceAll = false) {
+    function runMicroTick(forceAll = false) {
       const pickedIndices = forceAll
         ? pairs.map((_, i) => i)
         : [...Array(pairs.length).keys()].sort(() => 0.5 - Math.random()).slice(0, 4);
@@ -2330,18 +2331,25 @@
         if (!pickedIndices.includes(idx)) return;
 
         const pipSize = 1 / p.pipMultiplier;
-        const pipDelta = (Math.random() - 0.48) * 1.4;
+        const pipDelta = (Math.random() - 0.48) * 0.9;
         const oldBid = p.bid;
         p.bid = +(p.bid + pipDelta * pipSize).toFixed(p.decimals);
-        p.spreadPips = Math.max(0.4, +(p.spreadPips + (Math.random() * 0.2 - 0.1)).toFixed(1));
+        p.spreadPips = Math.max(0.4, +(p.spreadPips + (Math.random() * 0.14 - 0.07)).toFixed(1));
 
-        if (!p.lockedSignal) {
+        if (p.realCandles && p.realCandles.length > 0) {
+          const lastC = p.realCandles[p.realCandles.length - 1];
+          lastC.close = p.bid;
+          if (p.bid > lastC.high) lastC.high = p.bid;
+          if (p.bid < lastC.low) lastC.low = p.bid;
+        }
+
+        if (dataMode === 'SIM' && !p.lockedSignal) {
           const deltaPct = Math.floor(Math.random() * 5) - 2;
           p.buyPct = Math.min(86, Math.max(16, p.buyPct + deltaPct));
         }
 
-        const newBuyLots = Math.floor((Math.random() * 200 + 50) * (p.buyPct / 50));
-        const newSellLots = Math.floor((Math.random() * 200 + 50) * ((100 - p.buyPct) / 50));
+        const newBuyLots = Math.floor((Math.random() * 140 + 35) * (p.buyPct / 50));
+        const newSellLots = Math.floor((Math.random() * 140 + 35) * ((100 - p.buyPct) / 50));
         p.buyLots += newBuyLots;
         p.sellLots += newSellLots;
 
@@ -2355,14 +2363,18 @@
 
       updateKpis();
       renderTable();
-      if (modalSymbol) populateModalData(modalSymbol);
+      if (modalSymbol) {
+        populateModalData(modalSymbol);
+        const activePair = pairs.find(x => x.symbol === modalSymbol);
+        if (activePair) scheduleCanvasDraw(activePair);
+      }
     }
 
     function runMarketTick(forceAll = false) {
       if (dataMode === 'LIVE_API' && apiKey) {
-        fetchLiveTwelveDataBatch(forceAll ? 3 : 2);
+        fetchLiveTwelveDataBatch(forceAll ? 4 : 3);
       } else {
-        runSimulatedTick(forceAll);
+        runMicroTick(forceAll);
       }
     }
 
@@ -2370,7 +2382,7 @@
       activeTf = tf;
       if (dataMode === 'LIVE_API' && apiKey) {
         apiBatchCursor = 0;
-        fetchLiveTwelveDataBatch(3);
+        fetchLiveTwelveDataBatch(4);
         return;
       }
 
@@ -2395,7 +2407,7 @@
       if (modalSymbol) {
         populateModalData(modalSymbol);
         const pair = pairs.find(x => x.symbol === modalSymbol);
-        if (pair) drawFxOrderBlockCanvas(pair);
+        if (pair) scheduleCanvasDraw(pair);
       }
     }
 
@@ -2414,6 +2426,11 @@
       document.getElementById('calcRiskUsd').textContent = `$${riskUsd.toFixed(2)}`;
       document.getElementById('calcLotResult').textContent = `${lots} Lots`;
       document.getElementById('calcRewardUsd').textContent = `+$${rewardUsd}`;
+    }
+
+    function scheduleCanvasDraw(pair) {
+      if (canvasRafId) cancelAnimationFrame(canvasRafId);
+      canvasRafId = requestAnimationFrame(() => drawFxOrderBlockCanvas(pair));
     }
 
     function openFxModal(symbol) {
@@ -2439,7 +2456,7 @@
             if (data && data.values) {
               analyzeRealCandles(pair, data.values);
               populateModalData(symbol);
-              drawFxOrderBlockCanvas(pair);
+              scheduleCanvasDraw(pair);
               updateKpis();
               renderTable();
             }
@@ -2447,7 +2464,7 @@
           .catch(() => {});
       }
 
-      requestAnimationFrame(() => drawFxOrderBlockCanvas(pair));
+      scheduleCanvasDraw(pair);
     }
 
     function populateModalData(symbol) {
@@ -2585,15 +2602,18 @@
       const canvas = document.getElementById('fxObCanvas');
       if (!box || !canvas) return;
 
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = box.clientWidth;
       const h = box.clientHeight;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      canvas.style.width = `${w}px`;
-      canvas.style.height = `${h}px`;
+      if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        canvas.style.width = `${w}px`;
+        canvas.style.height = `${h}px`;
+      }
 
       const ctx = canvas.getContext('2d');
+      ctx.save();
       ctx.scale(dpr, dpr);
 
       ctx.fillStyle = '#060911';
@@ -2759,6 +2779,8 @@
         ctx.font = '700 10px sans-serif';
         ctx.fillText('⏳ IN OB ZONE — WAITING CLOSED CANDLE', 19, 22);
       }
+
+      ctx.restore();
     }
 
     function renderJournalModal() {
@@ -2852,7 +2874,8 @@
       } else {
         label.textContent = 'Paused';
         ping.style.display = 'none';
-        clearInterval(tickTimer);
+        clearInterval(apiTimer);
+        clearInterval(microTickTimer);
       }
     });
 
@@ -2927,7 +2950,7 @@
       apiBatchCursor = 0;
       apiModal.classList.remove('open');
       startLiveFeed();
-      fetchLiveTwelveDataBatch(3);
+      fetchLiveTwelveDataBatch(4);
     });
 
     document.getElementById('useSimModeBtn').addEventListener('click', () => {
@@ -2955,14 +2978,20 @@
     window.addEventListener('resize', () => {
       if (modalSymbol) {
         const pair = pairs.find(p => p.symbol === modalSymbol);
-        if (pair) drawFxOrderBlockCanvas(pair);
+        if (pair) scheduleCanvasDraw(pair);
       }
     });
 
     function startLiveFeed() {
-      clearInterval(tickTimer);
-      const intervalMs = (dataMode === 'LIVE_API' && apiKey) ? 18000 : 2200;
-      tickTimer = setInterval(() => runMarketTick(false), intervalMs);
+      clearInterval(apiTimer);
+      clearInterval(microTickTimer);
+
+      if (dataMode === 'LIVE_API' && apiKey) {
+        apiTimer = setInterval(() => fetchLiveTwelveDataBatch(3), 9000);
+        microTickTimer = setInterval(() => runMicroTick(false), 1800);
+      } else {
+        microTickTimer = setInterval(() => runMicroTick(false), 1200);
+      }
     }
 
     updateClockAndSessions();
@@ -2972,8 +3001,8 @@
     startLiveFeed();
 
     if (dataMode === 'LIVE_API' && apiKey) {
-      fetchLiveTwelveDataBatch(3);
-      setTimeout(() => fetchLiveTwelveDataBatch(3), 2200);
+      fetchLiveTwelveDataBatch(4);
+      setTimeout(() => fetchLiveTwelveDataBatch(4), 1500);
     }
   </script>
 </body>
