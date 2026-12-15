@@ -198,28 +198,6 @@
       font-weight: 600;
     }
 
-    /* Voice Mute/Unmute Toggle Button */
-    .voice-toggle-btn {
-      background: #fffaf3;
-      color: #4a2810;
-      border: 1.5px solid #9c6b43;
-      border-radius: 10px;
-      padding: 8px 16px;
-      font-size: 13px;
-      font-weight: bold;
-      cursor: pointer;
-      margin: 6px 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 2px 6px rgba(74, 40, 16, 0.12);
-    }
-    .voice-toggle-btn.muted {
-      background: #fbe7e7;
-      color: #9e1b1b;
-      border-color: #c95a5a;
-    }
-
     .yellow-container {
       background-color: #efe0d1;
       padding: 15px 10px 40px 10px;
@@ -741,12 +719,6 @@
         <div class="reg-sub">लाइव जुड़े सदस्य • Active Verified Accounts</div>
       </div>
 
-      <!-- Mute / Unmute Toggle for Female Voice Live Updates -->
-      <button type="button" id="voice-toggle-btn" class="voice-toggle-btn" onclick="toggleVoiceUpdates()">
-        <span id="voice-toggle-icon">🔊</span>
-        <span id="voice-toggle-text">आवाज़ चालू (Voice On)</span>
-      </button>
-
       <a href="https://wa.me/919301225673?text=Hello%20Admin%2C%20mujhe%20Rojgaar%20Panel%20Chart%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener" class="btn btn-whatsapp">💬 WhatsApp: 9301225673</a>
       <button class="btn btn-blue" onclick="scrollToTop()">⬆ Go to Top</button>
     </div>
@@ -891,7 +863,7 @@
 
   <!-- Live Activity Toast Notification -->
   <div id="live-toast" class="live-toast">
-    <div class="live-toast-title">🟢 LIVE • लाइव अपडेट <span id="toast-speaker-icon">🔊</span></div>
+    <div class="live-toast-title">🟢 LIVE • लाइव अपडेट 🔊</div>
     <div id="live-toast-msg">राहुल शर्मा ने नया खाता बनाया</div>
   </div>
 
@@ -942,10 +914,9 @@
     }
 
     // ==========================================
-    // FEMALE VOICE HELPER + MUTE/UNMUTE TOGGLE
+    // FEMALE VOICE HELPER (ALWAYS ACTIVE)
     // ==========================================
     let selectedFemaleVoice = null;
-    let isVoiceMuted = false;
 
     function loadFemaleVoice() {
       if (!("speechSynthesis" in window)) return;
@@ -962,38 +933,8 @@
         null;
     }
 
-    function updateVoiceToggleUI() {
-      const btn = document.getElementById("voice-toggle-btn");
-      const icon = document.getElementById("voice-toggle-icon");
-      const text = document.getElementById("voice-toggle-text");
-      const toastIcon = document.getElementById("toast-speaker-icon");
-
-      if (isVoiceMuted) {
-        if (btn) btn.classList.add("muted");
-        if (icon) icon.textContent = "🔇";
-        if (text) text.textContent = "आवाज़ बंद (Voice Muted)";
-        if (toastIcon) toastIcon.textContent = "🔇";
-      } else {
-        if (btn) btn.classList.remove("muted");
-        if (icon) icon.textContent = "🔊";
-        if (text) text.textContent = "आवाज़ चालू (Voice On)";
-        if (toastIcon) toastIcon.textContent = "🔊";
-      }
-    }
-
-    function toggleVoiceUpdates() {
-      isVoiceMuted = !isVoiceMuted;
-      if (isVoiceMuted && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-      updateVoiceToggleUI();
-      if (!isVoiceMuted) {
-        speakHindiFemale("लाइव अपडेट आवाज़ चालू हो गई है");
-      }
-    }
-
     function speakHindiFemale(spokenText) {
-      if (isVoiceMuted || !("speechSynthesis" in window)) return;
+      if (!("speechSynthesis" in window)) return;
       try {
         loadFemaleVoice();
         window.speechSynthesis.cancel();
@@ -1369,7 +1310,6 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       history.replaceState({ page: "page-chart" }, "", "#page-chart");
-      updateVoiceToggleUI();
       initRegisteredCounter();
       initLiveNotifications();
       loadChartData();
