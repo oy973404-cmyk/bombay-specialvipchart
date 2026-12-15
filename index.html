@@ -117,6 +117,54 @@
       font-weight: bold;
     }
 
+    /* Live Registered Accounts Counter Card */
+    .registered-accounts-box {
+      width: 90%;
+      max-width: 420px;
+      margin: 8px auto 4px auto;
+      background: linear-gradient(135deg, #fffaf3, #f5e6d6);
+      border: 1.5px solid #b5845a;
+      border-radius: 10px;
+      padding: 10px 15px;
+      text-align: center;
+      box-shadow: 0 3px 8px rgba(74, 40, 16, 0.12);
+    }
+    .reg-label {
+      font-size: 12px;
+      font-weight: bold;
+      color: #6e3b1e;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #00a800;
+      border-radius: 50%;
+      display: inline-block;
+      animation: blinkDot 1s infinite;
+    }
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.2); }
+    }
+    .reg-count {
+      font-size: 24px;
+      font-weight: bold;
+      color: #2b180a;
+      margin-top: 3px;
+      letter-spacing: 1px;
+    }
+    .reg-sub {
+      font-size: 11px;
+      color: #6d4327;
+      margin-top: 2px;
+    }
+
     .yellow-container {
       background-color: #efe0d1;
       padding: 15px 10px 40px 10px;
@@ -126,13 +174,13 @@
       align-items: center;
     }
     .btn {
-      padding: 12px 35px;
+      padding: 12px 28px;
       border-radius: 14px;
       font-weight: bold;
       border: none;
       cursor: pointer;
-      margin: 10px 0;
-      font-size: 17px;
+      margin: 8px 0;
+      font-size: 16px;
       transition: transform 0.1s ease;
       text-decoration: none;
       display: inline-block;
@@ -146,9 +194,47 @@
       background-color: #25D366;
       color: #ffffff;
       font-weight: bold;
-      padding: 11px 24px;
-      font-size: 16px;
+      padding: 10px 22px;
+      font-size: 15px;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Access to Panel Chart / Create Account Box */
+    .access-account-box {
+      width: 90%;
+      max-width: 400px;
+      background: #fffaf3;
+      border: 2px solid #9c6b43;
+      border-radius: 12px;
+      padding: 16px 14px;
+      margin: 14px auto;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(74, 40, 16, 0.16);
+    }
+    .access-box-title {
+      font-size: 14px;
+      font-weight: bold;
+      color: #6e3b1e;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed #cfa987;
+      padding-bottom: 6px;
+    }
+    .btn-create-account {
+      background: linear-gradient(135deg, #00a800, #008500);
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 16px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 3px 8px rgba(0, 133, 0, 0.25);
+    }
+    .btn-create-account:active {
+      transform: scale(0.98);
     }
 
     /* Chart Table Styling - 90% Width so both sides have clear margin on mobile */
@@ -201,8 +287,8 @@
       font-size: 11px;
     }
     .date-cell {
-      color: #3b200d;
-      font-weight: bold;
+      color: #5c3a21;
+      font-weight: 600;
       font-size: 8px;
       line-height: 1.1;
       background-color: #f4e6d8;
@@ -210,39 +296,46 @@
       word-break: normal;
     }
 
+    /* Narrow & Light Chart Numbers */
     .cell-container {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 0px 1px;
-      font-weight: bold;
+      font-weight: 500;
+      letter-spacing: -0.4px;
     }
     .pana-left, .pana-right {
       display: flex;
       flex-direction: column;
-      font-size: 7px;
+      font-size: 6.8px;
       line-height: 1.0;
+      font-weight: 400;
+      transform: scaleX(0.9);
     }
     .jodi-center {
-      font-size: 11.5px;
-      font-weight: bold;
+      font-size: 11px;
+      font-weight: 600;
       padding: 0 1px;
+      transform: scaleX(0.92);
     }
 
-    .blk .pana-left, .blk .pana-right, .blk .jodi-center { color: #2b180a; }
-    .red .pana-left, .red .pana-right, .red .jodi-center { color: #cc0000 !important; }
+    .blk .pana-left, .blk .pana-right { color: #6e5846; }
+    .blk .jodi-center { color: #543d2c; }
+    .red .pana-left, .red .pana-right { color: #d9534f !important; }
+    .red .jodi-center { color: #c9302c !important; }
 
     /* Market Close Star Styling */
     .star-cell {
-      color: #cc0000 !important;
-      font-weight: bold;
+      color: #d9534f !important;
+      font-weight: 600;
     }
     .star-cell .pana-left, .star-cell .pana-right {
-      font-size: 8px;
+      font-size: 7.5px;
       line-height: 0.95;
     }
     .star-cell .jodi-center {
-      font-size: 12px;
+      font-size: 11.5px;
     }
 
     .moving-lock {
@@ -259,10 +352,10 @@
 
     .remove-lock-heading {
       color: #5c2e12;
-      font-size: 32px;
+      font-size: 26px;
       font-weight: bold;
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .charges-container {
@@ -431,7 +524,7 @@
     footer {
       background-color: #e4ccb6;
       text-align: center;
-      padding: 28px 15px;
+      padding: 28px 15px 65px 15px;
       margin-top: 14px;
       border-top: 1px solid #cfa987;
     }
@@ -463,23 +556,57 @@
       font-size: 15px;
     }
 
-    /* Floating WhatsApp Button */
+    /* Floating WhatsApp Button - Tucked neatly to the right edge */
     .floating-wa {
       position: fixed;
-      bottom: 18px;
-      right: 18px;
+      bottom: 14px;
+      right: 10px;
       background-color: #25D366;
       color: #ffffff;
-      padding: 12px 18px;
+      padding: 9px 13px;
       border-radius: 50px;
       font-weight: bold;
-      font-size: 15px;
+      font-size: 13px;
       text-decoration: none;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
       z-index: 999;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+    }
+
+    /* Live Activity Toast Notification (Bottom Left) */
+    .live-toast {
+      position: fixed;
+      bottom: 14px;
+      left: 10px;
+      max-width: 235px;
+      background: #2b180a;
+      color: #fffaf3;
+      border-left: 4px solid #25D366;
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 11.5px;
+      line-height: 1.35;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      z-index: 998;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      pointer-events: none;
+    }
+    .live-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .live-toast-title {
+      font-weight: bold;
+      color: #7dff8b;
+      font-size: 10.5px;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .page { display: none; }
@@ -503,6 +630,13 @@
     
     <div class="description">
       People get more from Game with a <b>ROJGAAR PANEL CHART</b>. Most of the numbering games today offer a variety of platform that exceptionally well known, but without a doubt one of the most successful game is <b>ROJGAAR PANEL CHART</b>.
+    </div>
+
+    <!-- Live Registered Accounts Counter -->
+    <div class="registered-accounts-box">
+      <div class="reg-label"><span class="live-dot"></span> REGISTERED ACCOUNTS</div>
+      <div class="reg-count" id="reg-account-counter">56,000</div>
+      <div class="reg-sub">Active Verified Members (Live Updating)</div>
     </div>
 
     <div class="yellow-container">
@@ -541,16 +675,21 @@
         </table>
       </div>
 
-      <button class="btn btn-green" onclick="navigateTo('page-remove-lock')">Remove Lock 🔑</button>
+      <!-- Access to Panel Chart Box with Create Account / Khata Banaye -->
+      <div class="access-account-box">
+        <div class="access-box-title">ACCESS TO PANEL CHART</div>
+        <button class="btn-create-account" onclick="navigateTo('page-remove-lock')">Create Account / Khata Banaye 👤</button>
+      </div>
+
       <a href="https://wa.me/919301225673?text=Hello%20Admin%2C%20mujhe%20Rojgaar%20Panel%20Chart%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener" class="btn btn-whatsapp">💬 WhatsApp: 9301225673</a>
       <button class="btn btn-blue" onclick="scrollToTop()">⬆ Go to Top</button>
     </div>
   </div>
 
-  <!-- PAGE 2: Remove Lock Form -->
+  <!-- PAGE 2: Create Account / Khata Banaye Form -->
   <div id="page-remove-lock" class="page">
     <div class="yellow-container">
-      <div class="remove-lock-heading">Remove Lock 🔑</div>
+      <div class="remove-lock-heading">Create Account / Khata Banaye 👤</div>
 
       <form id="remove-lock-form" onsubmit="submitRemoveLock(event)" style="width: 100%; max-width: 340px; display: flex; flex-direction: column; align-items: center;">
         <div class="form-group">
@@ -564,7 +703,7 @@
         </div>
 
         <button type="submit" class="btn btn-green">Submit</button>
-        <a href="https://wa.me/919301225673?text=Hello%20Admin%2C%20mujhe%20Rojgaar%20Panel%20Chart%20ka%20lock%20remove%20karwana%20hai." target="_blank" rel="noopener" class="btn btn-whatsapp" style="font-size: 15px; padding: 10px 20px;">💬 Help on WhatsApp</a>
+        <a href="https://wa.me/919301225673?text=Hello%20Admin%2C%20mujhe%20Rojgaar%20Panel%20Chart%20me%20account%20banwana%20hai." target="_blank" rel="noopener" class="btn btn-whatsapp" style="font-size: 15px; padding: 10px 20px;">💬 Help on WhatsApp</a>
         <button type="button" class="btn btn-blue" onclick="navigateTo('page-chart')" style="margin-top: 10px;">⬅ Back to Chart</button>
       </form>
     </div>
@@ -675,18 +814,24 @@
       <div style="background: #fff; padding: 30px 20px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 400px; margin: 0 auto;">
         <div style="font-size: 50px; color: #00a800; margin-bottom: 15px;">✔</div>
         <div style="font-size: 18px; font-weight: bold; color: #5c2e12; line-height: 1.6; margin-bottom: 20px;">
-          Thank you, apka payment safal raha. Admin dwara check karne ke baad lock remove kar diya jayega.
+          Thank you, apka account create aur payment safal raha. Admin dwara check karne ke baad access chalu kar diya jayega.
         </div>
-        <a href="https://wa.me/919301225673?text=Hello%20Admin%2C%20maine%20Rojgaar%20Panel%20Chart%20ka%20payment%20submit%20kar%20diya%20hai." target="_blank" rel="noopener" class="btn btn-whatsapp" style="font-size: 15px; padding: 10px 22px; margin-bottom: 10px;">💬 Confirm on WhatsApp</a>
+        <a href="https://wa.me/919301225673?text=Hello%20Admin%2C%20maine%20Rojgaar%20Panel%20Chart%20ka%20account%20aur%20payment%20submit%20kar%20diya%20hai." target="_blank" rel="noopener" class="btn btn-whatsapp" style="font-size: 15px; padding: 10px 22px; margin-bottom: 10px;">💬 Confirm on WhatsApp</a>
         <br>
         <button class="btn btn-green" onclick="navigateTo('page-chart')" style="padding: 10px 25px; font-size: 15px;">Return to Chart</button>
       </div>
     </div>
   </div>
 
+  <!-- Live Activity Toast Notification -->
+  <div id="live-toast" class="live-toast">
+    <div class="live-toast-title">🟢 LIVE UPDATE</div>
+    <div id="live-toast-msg">Rahul Sharma ne account open kiya</div>
+  </div>
+
   <!-- Floating WhatsApp Button -->
   <a href="https://wa.me/919301225673?text=Hello%20Admin%2C%20mujhe%20Rojgaar%20Panel%20Chart%20ke%20baare%20mein%20baat%20karni%20hai." target="_blank" rel="noopener" class="floating-wa">
-    💬 WhatsApp Chat
+    💬 WhatsApp
   </a>
 
   <!-- Footer -->
@@ -705,6 +850,76 @@
   </footer>
 
   <script>
+    // ==========================================
+    // LIVE REGISTERED ACCOUNTS COUNTER (15,56,000+)
+    // ==========================================
+    function initRegisteredCounter() {
+      const counterEl = document.getElementById("reg-account-counter");
+      if (!counterEl) return;
+
+      // Base: 15,56,000 starting from Dec 15, 2026 + daily automatic growth
+      const baseStart = 1556000;
+      const startEpoch = new Date("2026-12-15T00:00:00Z").getTime();
+      const now = Date.now();
+      const elapsedSeconds = Math.max(0, Math.floor((now - startEpoch) / 1000));
+      // Grows ~450 accounts per day automatically + live ticks
+      let currentCount = baseStart + Math.floor(elapsedSeconds / 190);
+
+      function renderCount() {
+        counterEl.textContent = currentCount.toLocaleString("en-IN");
+      }
+
+      renderCount();
+
+      // Increment automatically every few seconds
+      setInterval(() => {
+        currentCount += Math.floor(Math.random() * 2) + 1;
+        renderCount();
+      }, 4500);
+    }
+
+    // ==========================================
+    // LIVE RANDOM ACTIVITY NOTIFICATIONS
+    // ==========================================
+    function initLiveNotifications() {
+      const toastEl = document.getElementById("live-toast");
+      const msgEl = document.getElementById("live-toast-msg");
+      if (!toastEl || !msgEl) return;
+
+      const names = [
+        "Rahul Sharma", "Amit Verma", "Suresh Patel", "Vikram Singh",
+        "Deepak Yadav", "Manoj Tiwari", "Rakesh Kumar", "Anil Sahu",
+        "Prakash Gupta", "Sanjay Chauhan", "Rohit Meena", "Pankaj Joshi",
+        "Nitin Agrawal", "Sunil Nishad", "Ajay Thakur", "Karan Rajput"
+      ];
+
+      const actions = [
+        "ne naya account open kiya ✅",
+        "ka ₹1,400 paisa prapt hua 💰",
+        "ne khata banaya aur lock khola 🔑",
+        "ka ₹1,900 payment prapt hua ✔",
+        "ne 30 din ka access chalu kiya 🎉",
+        "ka ₹950 paisa prapt hua 💰"
+      ];
+
+      function triggerToast() {
+        const randomName = names[Math.floor(Math.random() * names.length)];
+        const randomAction = actions[Math.floor(Math.random() * actions.length)];
+        msgEl.textContent = `${randomName} ${randomAction}`;
+        toastEl.classList.add("show");
+
+        setTimeout(() => {
+          toastEl.classList.remove("show");
+        }, 3800);
+      }
+
+      // First popup after 2.5s, then repeats every 7.5s
+      setTimeout(() => {
+        triggerToast();
+        setInterval(triggerToast, 7500);
+      }, 2500);
+    }
+
     // ==========================================
     // GOOGLE SHEET CONFIGURATION
     // ==========================================
@@ -775,7 +990,7 @@
       return rows;
     }
 
-    // Fetch CSV using direct export endpoint (reliable for single * cells) with gviz fallback
+    // Fetch CSV using direct export endpoint with gviz fallback
     async function fetchSheetCSV() {
       const exportUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=0&t=${Date.now()}`;
       try {
@@ -914,7 +1129,7 @@
             } else if (isAutoLockCell) {
               html += `
                 <td>
-                  <span class="moving-lock" title="Remove Lock" onclick="navigateTo('page-remove-lock')">🔒</span>
+                  <span class="moving-lock" title="Create Account / Khata Banaye" onclick="navigateTo('page-remove-lock')">🔒</span>
                 </td>
               `;
             } else {
@@ -1009,6 +1224,8 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       history.replaceState({ page: "page-chart" }, "", "#page-chart");
+      initRegisteredCounter();
+      initLiveNotifications();
       loadChartData();
     });
   </script>
