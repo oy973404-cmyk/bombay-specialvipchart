@@ -53,6 +53,48 @@
     body {
       background-color: #f3e5d8;
     }
+
+    /* Top Live Hindi Ticker Bar */
+    .hindi-ticker-bar {
+      background: linear-gradient(90deg, #3b1c0a, #6d4327, #3b1c0a);
+      color: #fffaf3;
+      font-size: 12.5px;
+      font-weight: bold;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #b5845a;
+      overflow: hidden;
+    }
+    .ticker-badge {
+      background-color: #d90429;
+      color: #ffffff;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+    }
+    .ticker-viewport {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+    }
+    .ticker-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: tickerScroll 22s linear infinite;
+    }
+    .hindi-ticker-bar:hover .ticker-track {
+      animation-play-state: paused;
+    }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-100%); }
+    }
+
     header {
       background-color: #e4ccb6;
       text-align: center;
@@ -120,19 +162,19 @@
     /* Live Registered Accounts Counter Card */
     .registered-accounts-box {
       width: 90%;
-      max-width: 420px;
-      margin: 8px auto 4px auto;
+      max-width: 400px;
+      margin: 14px auto;
       background: linear-gradient(135deg, #fffaf3, #f5e6d6);
-      border: 1.5px solid #b5845a;
-      border-radius: 10px;
-      padding: 10px 15px;
+      border: 1.5px solid #9c6b43;
+      border-radius: 12px;
+      padding: 12px 15px;
       text-align: center;
-      box-shadow: 0 3px 8px rgba(74, 40, 16, 0.12);
+      box-shadow: 0 3px 10px rgba(74, 40, 16, 0.14);
     }
     .reg-label {
       font-size: 12px;
       font-weight: bold;
-      color: #6e3b1e;
+      color: #5c2e12;
       text-transform: uppercase;
       letter-spacing: 0.8px;
       display: flex;
@@ -153,16 +195,46 @@
       50% { opacity: 0.4; transform: scale(1.2); }
     }
     .reg-count {
-      font-size: 24px;
+      font-size: 25px;
       font-weight: bold;
-      color: #2b180a;
+      color: #241206;
       margin-top: 3px;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
     }
     .reg-sub {
       font-size: 11px;
       color: #6d4327;
       margin-top: 2px;
+      font-weight: 600;
+    }
+
+    /* Notification Interval Control Box */
+    .notif-control-box {
+      width: 90%;
+      max-width: 400px;
+      margin: 8px auto 12px auto;
+      background: #fffaf3;
+      border: 1px solid #cfa987;
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #4a2810;
+      font-weight: bold;
+    }
+    .notif-control-box select {
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid #9c6b43;
+      background-color: #fdf8f2;
+      color: #2b180a;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      outline: none;
     }
 
     .yellow-container {
@@ -207,7 +279,7 @@
       border: 2px solid #9c6b43;
       border-radius: 12px;
       padding: 16px 14px;
-      margin: 14px auto;
+      margin: 14px auto 8px auto;
       text-align: center;
       box-shadow: 0 4px 12px rgba(74, 40, 16, 0.16);
     }
@@ -225,13 +297,14 @@
       background: linear-gradient(135deg, #00a800, #008500);
       color: #ffffff;
       font-weight: bold;
-      font-size: 16px;
-      padding: 12px 24px;
+      font-size: 15.5px;
+      padding: 12px 18px;
       border-radius: 10px;
       border: none;
       cursor: pointer;
       width: 100%;
       box-shadow: 0 3px 8px rgba(0, 133, 0, 0.25);
+      line-height: 1.3;
     }
     .btn-create-account:active {
       transform: scale(0.98);
@@ -281,14 +354,14 @@
     }
     th.days-header {
       background-color: #d7b899;
-      color: #3b200d;
+      color: #2b1506;
       font-weight: bold;
       padding: 5px 1px;
       font-size: 11px;
     }
     .date-cell {
-      color: #5c3a21;
-      font-weight: 600;
+      color: #2b1506;
+      font-weight: bold;
       font-size: 8px;
       line-height: 1.1;
       background-color: #f4e6d8;
@@ -296,46 +369,42 @@
       word-break: normal;
     }
 
-    /* Narrow & Light Chart Numbers */
+    /* Dark & Bold Chart Numbers for Clear Visibility */
     .cell-container {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 0px 1px;
-      font-weight: 500;
-      letter-spacing: -0.4px;
+      font-weight: bold;
     }
     .pana-left, .pana-right {
       display: flex;
       flex-direction: column;
-      font-size: 6.8px;
+      font-size: 7.2px;
       line-height: 1.0;
-      font-weight: 400;
-      transform: scaleX(0.9);
+      font-weight: bold;
     }
     .jodi-center {
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 900;
       padding: 0 1px;
-      transform: scaleX(0.92);
     }
 
-    .blk .pana-left, .blk .pana-right { color: #6e5846; }
-    .blk .jodi-center { color: #543d2c; }
-    .red .pana-left, .red .pana-right { color: #d9534f !important; }
-    .red .jodi-center { color: #c9302c !important; }
+    .blk .pana-left, .blk .pana-right, .blk .jodi-center { color: #1a0d04; }
+    .red .pana-left, .red .pana-right, .red .jodi-center { color: #b80000 !important; }
 
     /* Market Close Star Styling */
     .star-cell {
-      color: #d9534f !important;
-      font-weight: 600;
+      color: #b80000 !important;
+      font-weight: bold;
     }
     .star-cell .pana-left, .star-cell .pana-right {
-      font-size: 7.5px;
+      font-size: 8px;
       line-height: 0.95;
     }
     .star-cell .jodi-center {
-      font-size: 11.5px;
+      font-size: 12.5px;
+      font-weight: 900;
     }
 
     .moving-lock {
@@ -580,7 +649,7 @@
       position: fixed;
       bottom: 14px;
       left: 10px;
-      max-width: 235px;
+      max-width: 240px;
       background: #2b180a;
       color: #fffaf3;
       border-left: 4px solid #25D366;
@@ -615,6 +684,16 @@
 </head>
 <body>
 
+  <!-- Top Live Hindi Ticker Bar -->
+  <div class="hindi-ticker-bar">
+    <span class="ticker-badge">🔴 लाइव</span>
+    <div class="ticker-viewport">
+      <div class="ticker-track">
+        रोजगार पैनल चार्ट पर नियमित रिकॉर्ड अपडेट जारी • नया खाता बनाने के लिए "खाता बनायें" पर क्लिक करें • 3 दिन, 10 दिन और 30 दिन का एक्सेस उपलब्ध • किसी भी सहायता के लिए WhatsApp 9301225673 पर संपर्क करें •
+      </div>
+    </div>
+  </div>
+
   <!-- Header -->
   <header>
     <div class="domain-title">ROJGAARPANELCHART.COM</div>
@@ -630,13 +709,6 @@
     
     <div class="description">
       People get more from Game with a <b>ROJGAAR PANEL CHART</b>. Most of the numbering games today offer a variety of platform that exceptionally well known, but without a doubt one of the most successful game is <b>ROJGAAR PANEL CHART</b>.
-    </div>
-
-    <!-- Live Registered Accounts Counter -->
-    <div class="registered-accounts-box">
-      <div class="reg-label"><span class="live-dot"></span> REGISTERED ACCOUNTS</div>
-      <div class="reg-count" id="reg-account-counter">56,000</div>
-      <div class="reg-sub">Active Verified Members (Live Updating)</div>
     </div>
 
     <div class="yellow-container">
@@ -675,10 +747,28 @@
         </table>
       </div>
 
-      <!-- Access to Panel Chart Box with Create Account / Khata Banaye -->
+      <!-- Access to Panel Chart Box with Create Account / खाता बनायें -->
       <div class="access-account-box">
         <div class="access-box-title">ACCESS TO PANEL CHART</div>
-        <button class="btn-create-account" onclick="navigateTo('page-remove-lock')">Create Account / Khata Banaye 👤</button>
+        <button class="btn-create-account" onclick="navigateTo('page-remove-lock')">Create Account / खाता बनायें 👤</button>
+      </div>
+
+      <!-- Live Registered Accounts Counter placed below Access Box -->
+      <div class="registered-accounts-box">
+        <div class="reg-label"><span class="live-dot"></span> REGISTERED ACCOUNTS</div>
+        <div class="reg-count" id="reg-account-counter">56,000</div>
+        <div class="reg-sub">लाइव जुड़े सदस्य • Active Verified Accounts</div>
+      </div>
+
+      <!-- Notification Interval Control -->
+      <div class="notif-control-box">
+        <label for="notif-interval-select">सूचना अंतराल (Interval):</label>
+        <select id="notif-interval-select" onchange="changeNotificationInterval(this.value)">
+          <option value="3000">3 सेकंड (Fast)</option>
+          <option value="5000">5 सेकंड</option>
+          <option value="7500" selected>7.5 सेकंड (Default)</option>
+          <option value="10000">10 सेकंड (Slow)</option>
+        </select>
       </div>
 
       <a href="https://wa.me/919301225673?text=Hello%20Admin%2C%20mujhe%20Rojgaar%20Panel%20Chart%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener" class="btn btn-whatsapp">💬 WhatsApp: 9301225673</a>
@@ -686,24 +776,24 @@
     </div>
   </div>
 
-  <!-- PAGE 2: Create Account / Khata Banaye Form -->
+  <!-- PAGE 2: Create Account / खाता बनायें Form -->
   <div id="page-remove-lock" class="page">
     <div class="yellow-container">
-      <div class="remove-lock-heading">Create Account / Khata Banaye 👤</div>
+      <div class="remove-lock-heading">Create Account / खाता बनायें 👤</div>
 
       <form id="remove-lock-form" onsubmit="submitRemoveLock(event)" style="width: 100%; max-width: 340px; display: flex; flex-direction: column; align-items: center;">
         <div class="form-group">
-          <label for="rlName">Name*</label>
-          <input type="text" id="rlName" placeholder="Your name" required>
+          <label for="rlName">Name / नाम*</label>
+          <input type="text" id="rlName" placeholder="Your name / अपना नाम" required>
         </div>
 
         <div class="form-group">
-          <label for="rlPhone">Phone Number*</label>
-          <input type="tel" id="rlPhone" placeholder="Your phone number" required>
+          <label for="rlPhone">Phone Number / मोबाइल नंबर*</label>
+          <input type="tel" id="rlPhone" placeholder="Your phone number / मोबाइल नंबर" required>
         </div>
 
         <button type="submit" class="btn btn-green">Submit</button>
-        <a href="https://wa.me/919301225673?text=Hello%20Admin%2C%20mujhe%20Rojgaar%20Panel%20Chart%20me%20account%20banwana%20hai." target="_blank" rel="noopener" class="btn btn-whatsapp" style="font-size: 15px; padding: 10px 20px;">💬 Help on WhatsApp</a>
+        <a href="https://wa.me/919301225673?text=Hello%20Admin%2C%20mujhe%20Rojgaar%20Panel%20Chart%20me%20khata%20banwana%20hai." target="_blank" rel="noopener" class="btn btn-whatsapp" style="font-size: 15px; padding: 10px 20px;">💬 Help on WhatsApp</a>
         <button type="button" class="btn btn-blue" onclick="navigateTo('page-chart')" style="margin-top: 10px;">⬅ Back to Chart</button>
       </form>
     </div>
@@ -814,9 +904,9 @@
       <div style="background: #fff; padding: 30px 20px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 400px; margin: 0 auto;">
         <div style="font-size: 50px; color: #00a800; margin-bottom: 15px;">✔</div>
         <div style="font-size: 18px; font-weight: bold; color: #5c2e12; line-height: 1.6; margin-bottom: 20px;">
-          Thank you, apka account create aur payment safal raha. Admin dwara check karne ke baad access chalu kar diya jayega.
+          Thank you, apka खाता aur payment safal raha. Admin dwara check karne ke baad access chalu kar diya jayega.
         </div>
-        <a href="https://wa.me/919301225673?text=Hello%20Admin%2C%20maine%20Rojgaar%20Panel%20Chart%20ka%20account%20aur%20payment%20submit%20kar%20diya%20hai." target="_blank" rel="noopener" class="btn btn-whatsapp" style="font-size: 15px; padding: 10px 22px; margin-bottom: 10px;">💬 Confirm on WhatsApp</a>
+        <a href="https://wa.me/919301225673?text=Hello%20Admin%2C%20maine%20Rojgaar%20Panel%20Chart%20ka%20khata%20aur%20payment%20submit%20kar%20diya%20hai." target="_blank" rel="noopener" class="btn btn-whatsapp" style="font-size: 15px; padding: 10px 22px; margin-bottom: 10px;">💬 Confirm on WhatsApp</a>
         <br>
         <button class="btn btn-green" onclick="navigateTo('page-chart')" style="padding: 10px 25px; font-size: 15px;">Return to Chart</button>
       </div>
@@ -825,8 +915,8 @@
 
   <!-- Live Activity Toast Notification -->
   <div id="live-toast" class="live-toast">
-    <div class="live-toast-title">🟢 LIVE UPDATE</div>
-    <div id="live-toast-msg">Rahul Sharma ne account open kiya</div>
+    <div class="live-toast-title">🟢 LIVE • लाइव अपडेट</div>
+    <div id="live-toast-msg">राहुल शर्मा ने नया खाता बनाया</div>
   </div>
 
   <!-- Floating WhatsApp Button -->
@@ -851,19 +941,17 @@
 
   <script>
     // ==========================================
-    // LIVE REGISTERED ACCOUNTS COUNTER (15,56,000+)
+    // LIVE REGISTERED ACCOUNTS COUNTER (56,000+)
     // ==========================================
     function initRegisteredCounter() {
       const counterEl = document.getElementById("reg-account-counter");
       if (!counterEl) return;
 
-      // Base: 15,56,000 starting from Dec 15, 2026 + daily automatic growth
-      const baseStart = 1556000;
+      const baseStart = 56000;
       const startEpoch = new Date("2026-12-15T00:00:00Z").getTime();
       const now = Date.now();
       const elapsedSeconds = Math.max(0, Math.floor((now - startEpoch) / 1000));
-      // Grows ~450 accounts per day automatically + live ticks
-      let currentCount = baseStart + Math.floor(elapsedSeconds / 190);
+      let currentCount = baseStart + Math.floor(elapsedSeconds / 180);
 
       function renderCount() {
         counterEl.textContent = currentCount.toLocaleString("en-IN");
@@ -871,7 +959,6 @@
 
       renderCount();
 
-      // Increment automatically every few seconds
       setInterval(() => {
         currentCount += Math.floor(Math.random() * 2) + 1;
         renderCount();
@@ -879,45 +966,60 @@
     }
 
     // ==========================================
-    // LIVE RANDOM ACTIVITY NOTIFICATIONS
+    // LIVE RANDOM ACTIVITY NOTIFICATIONS (HINDI + ADJUSTABLE INTERVAL)
     // ==========================================
-    function initLiveNotifications() {
+    let notificationTimer = null;
+    let currentIntervalMs = 7500;
+    let toastHideTimer = null;
+
+    const notifNames = [
+      "राहुल शर्मा", "अमित वर्मा", "सुरेश पटेल", "विक्रम सिंह",
+      "दीपक यादव", "मनोज तिवारी", "राकेश कुमार", "अनिल साहू",
+      "प्रकाश गुप्ता", "संजय चौहान", "रोहित मीणा", "पंकज जोशी",
+      "नितिन अग्रवाल", "सुनील निषाद", "अजय ठाकुर", "करण राजपूत"
+    ];
+
+    const notifActions = [
+      "ने नया खाता बनाया ✅",
+      "का ₹1,400 पैसा प्राप्त हुआ 💰",
+      "ने अकाउंट ओपन किया और लॉक खोला 🔑",
+      "का ₹1,900 भुगतान प्राप्त हुआ ✔",
+      "ने 30 दिन का एक्सेस चालू किया 🎉",
+      "का ₹950 पैसा प्राप्त हुआ 💰"
+    ];
+
+    function triggerToast() {
       const toastEl = document.getElementById("live-toast");
       const msgEl = document.getElementById("live-toast-msg");
       if (!toastEl || !msgEl) return;
 
-      const names = [
-        "Rahul Sharma", "Amit Verma", "Suresh Patel", "Vikram Singh",
-        "Deepak Yadav", "Manoj Tiwari", "Rakesh Kumar", "Anil Sahu",
-        "Prakash Gupta", "Sanjay Chauhan", "Rohit Meena", "Pankaj Joshi",
-        "Nitin Agrawal", "Sunil Nishad", "Ajay Thakur", "Karan Rajput"
-      ];
+      const randomName = notifNames[Math.floor(Math.random() * notifNames.length)];
+      const randomAction = notifActions[Math.floor(Math.random() * notifActions.length)];
+      msgEl.textContent = `${randomName} ${randomAction}`;
+      toastEl.classList.add("show");
 
-      const actions = [
-        "ne naya account open kiya ✅",
-        "ka ₹1,400 paisa prapt hua 💰",
-        "ne khata banaya aur lock khola 🔑",
-        "ka ₹1,900 payment prapt hua ✔",
-        "ne 30 din ka access chalu kiya 🎉",
-        "ka ₹950 paisa prapt hua 💰"
-      ];
+      if (toastHideTimer) clearTimeout(toastHideTimer);
+      const visibleDuration = Math.min(3800, Math.max(1800, currentIntervalMs - 700));
+      toastHideTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, visibleDuration);
+    }
 
-      function triggerToast() {
-        const randomName = names[Math.floor(Math.random() * names.length)];
-        const randomAction = actions[Math.floor(Math.random() * actions.length)];
-        msgEl.textContent = `${randomName} ${randomAction}`;
-        toastEl.classList.add("show");
+    function changeNotificationInterval(newMs) {
+      const parsed = parseInt(newMs, 10);
+      if (!Number.isFinite(parsed) || parsed < 1000) return;
+      currentIntervalMs = parsed;
+      if (notificationTimer) clearInterval(notificationTimer);
+      triggerToast();
+      notificationTimer = setInterval(triggerToast, currentIntervalMs);
+    }
 
-        setTimeout(() => {
-          toastEl.classList.remove("show");
-        }, 3800);
-      }
-
-      // First popup after 2.5s, then repeats every 7.5s
+    function initLiveNotifications() {
+      if (notificationTimer) clearInterval(notificationTimer);
       setTimeout(() => {
         triggerToast();
-        setInterval(triggerToast, 7500);
-      }, 2500);
+        notificationTimer = setInterval(triggerToast, currentIntervalMs);
+      }, 2000);
     }
 
     // ==========================================
@@ -1129,7 +1231,7 @@
             } else if (isAutoLockCell) {
               html += `
                 <td>
-                  <span class="moving-lock" title="Create Account / Khata Banaye" onclick="navigateTo('page-remove-lock')">🔒</span>
+                  <span class="moving-lock" title="Create Account / खाता बनायें" onclick="navigateTo('page-remove-lock')">🔒</span>
                 </td>
               `;
             } else {
