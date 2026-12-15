@@ -554,36 +554,43 @@
     footer {
       background-color: #e4ccb6;
       text-align: center;
-      padding: 28px 15px 65px 15px;
+      padding: 20px 15px 65px 15px;
       margin-top: 14px;
       border-top: 1px solid #cfa987;
     }
-    .footer-text {
+    .footer-rights-box {
+      display: inline-block;
+      background-color: #fffaf3;
+      border: 1.5px solid #9c6b43;
+      border-radius: 10px;
+      padding: 9px 18px;
+      max-width: 300px;
+      width: 88%;
       color: #4a2810;
-      font-style: italic;
       font-weight: bold;
-      font-size: 16px;
-      line-height: 2.1;
+      font-size: 12.5px;
+      line-height: 1.55;
+      box-shadow: 0 2px 6px rgba(74, 40, 16, 0.12);
     }
     .footer-contact {
       color: #4a2810;
       font-style: italic;
       font-weight: bold;
-      font-size: 16px;
-      line-height: 2.1;
-      margin-top: 14px;
+      font-size: 15px;
+      line-height: 1.9;
+      margin-top: 12px;
     }
     .footer-wa-link {
       display: inline-block;
-      margin-top: 8px;
+      margin-top: 6px;
       background-color: #25D366;
       color: #fff;
       font-style: normal;
       font-weight: bold;
-      padding: 8px 18px;
+      padding: 7px 16px;
       border-radius: 20px;
       text-decoration: none;
-      font-size: 15px;
+      font-size: 14px;
     }
 
     /* Floating WhatsApp Button - Tucked neatly to the right edge */
@@ -610,7 +617,7 @@
       position: fixed;
       bottom: 14px;
       left: 10px;
-      max-width: 240px;
+      max-width: 245px;
       background: #2b180a;
       color: #fffaf3;
       border-left: 4px solid #25D366;
@@ -864,7 +871,7 @@
   <!-- Live Activity Toast Notification -->
   <div id="live-toast" class="live-toast">
     <div class="live-toast-title">🟢 LIVE • लाइव अपडेट 🔊</div>
-    <div id="live-toast-msg">राहुल शर्मा ने नया खाता बनाया</div>
+    <div id="live-toast-msg">नए विजिटर्स कृपया ध्यान दें: आज का रिजल्ट देखने के लिए खाता बनायें</div>
   </div>
 
   <!-- Floating WhatsApp Button -->
@@ -874,10 +881,9 @@
 
   <!-- Footer -->
   <footer>
-    <div class="footer-text">
+    <div class="footer-rights-box">
       ROJGAARPANELCHART.COM<br>
-      ALL RIGHTS RESERVED<br>
-      (2023-2026)
+      ALL RIGHTS RESERVED • (2023-2026)
     </div>
     <div class="footer-contact">
       Contact Admin on WhatsApp<br>
@@ -944,7 +950,7 @@
           utter.voice = selectedFemaleVoice;
         }
         utter.pitch = 1.25;
-        utter.rate = 0.98;
+        utter.rate = 0.96;
         utter.volume = 1.0;
         window.speechSynthesis.speak(utter);
       } catch (err) {
@@ -962,7 +968,7 @@
     // ==========================================
     let notificationTimer = null;
     let toastHideTimer = null;
-    const defaultIntervalMs = 7500;
+    const defaultIntervalMs = 8000;
 
     const notifNames = [
       "राहुल शर्मा", "अमित वर्मा", "सुरेश पटेल", "विक्रम सिंह",
@@ -971,31 +977,63 @@
       "नितिन अग्रवाल", "सुनील निषाद", "अजय ठाकुर", "करण राजपूत"
     ];
 
-    const notifActions = [
-      { text: "ने नया खाता बनाया ✅", speech: "ने नया खाता बनाया" },
-      { text: "का ₹1,400 पैसा प्राप्त हुआ 💰", speech: "का 1400 रुपये पैसा प्राप्त हुआ" },
-      { text: "ने अकाउंट ओपन किया और लॉक खोला 🔑", speech: "ने अकाउंट ओपन किया और लॉक खोला" },
-      { text: "का ₹1,900 भुगतान प्राप्त हुआ ✔", speech: "का 1900 रुपये भुगतान प्राप्त हुआ" },
-      { text: "ने 30 दिन का एक्सेस चालू किया 🎉", speech: "ने 30 दिन का एक्सेस चालू किया" },
-      { text: "का ₹950 पैसा प्राप्त हुआ 💰", speech: "का 950 रुपये पैसा प्राप्त हुआ" }
+    const liveAnnouncements = [
+      {
+        text: "नए विजिटर्स कृपया ध्यान दें: आज का रिजल्ट देखने के लिए खाता बनायें और सेवा का आनंद लें 🌟",
+        speech: "नए विजिटर्स कृपया ध्यान दें, आज का रिजल्ट देखने के लिए खाता बनायें और सेवा का आनंद लें"
+      },
+      {
+        text: "बधाई हो! आपका भुगतान रोजगार पैनल चार्ट पर प्राप्त हुआ 🎉",
+        speech: "बधाई हो, आपका भुगतान रोजगार पैनल चार्ट पर प्राप्त हुआ"
+      },
+      {
+        text: "सदस्य ने 30 दिन का सब्सक्रिप्शन लिया और सेवा का आनंद लिया ✅",
+        speech: "सदस्य ने 30 दिन का सब्सक्रिप्शन लिया और सेवा का आनंद लिया"
+      },
+      {
+        text: "सदस्य ने 3 दिन का सब्सक्रिप्शन लिया • खाता सक्रिय 🔑",
+        speech: "सदस्य ने 3 दिन का सब्सक्रिप्शन लिया, आपका भुगतान रोजगार पैनल चार्ट पर प्राप्त हुआ"
+      }
     ];
+
+    function buildRandomLiveMessage() {
+      if (Math.random() < 0.42) {
+        return liveAnnouncements[Math.floor(Math.random() * liveAnnouncements.length)];
+      }
+
+      const name = notifNames[Math.floor(Math.random() * notifNames.length)];
+      const patterns = [
+        {
+          text: `${name} ने 30 दिन का सब्सक्रिप्शन लिया • बधाई हो! भुगतान प्राप्त हुआ 🎉`,
+          speech: `बधाई हो, ${name} का 30 दिन के सब्सक्रिप्शन का भुगतान रोजगार पैनल चार्ट पर प्राप्त हुआ`
+        },
+        {
+          text: `${name} ने 3 दिन का सब्सक्रिप्शन लिया • भुगतान रोजगार पैनल चार्ट पर प्राप्त हुआ ✅`,
+          speech: `बधाई हो, ${name} ने 3 दिन का सब्सक्रिप्शन लिया, आपका भुगतान रोजगार पैनल चार्ट पर प्राप्त हुआ`
+        },
+        {
+          text: `${name} ने नया खाता बनाया और सेवा का आनंद लिया 🌟`,
+          speech: `बधाई हो, ${name} ने नया खाता बनाया और सेवा का आनंद लिया`
+        }
+      ];
+      return patterns[Math.floor(Math.random() * patterns.length)];
+    }
 
     function triggerToast() {
       const toastEl = document.getElementById("live-toast");
       const msgEl = document.getElementById("live-toast-msg");
       if (!toastEl || !msgEl) return;
 
-      const randomName = notifNames[Math.floor(Math.random() * notifNames.length)];
-      const randomAction = notifActions[Math.floor(Math.random() * notifActions.length)];
-      msgEl.textContent = `${randomName} ${randomAction.text}`;
+      const item = buildRandomLiveMessage();
+      msgEl.textContent = item.text;
       toastEl.classList.add("show");
 
-      speakHindiFemale(`${randomName} ${randomAction.speech}`);
+      speakHindiFemale(item.speech);
 
       if (toastHideTimer) clearTimeout(toastHideTimer);
       toastHideTimer = setTimeout(() => {
         toastEl.classList.remove("show");
-      }, 3800);
+      }, 4200);
     }
 
     function initLiveNotifications() {
